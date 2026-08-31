@@ -276,7 +276,7 @@ button:active{
    スマホ対応
 ========================== */
 
-@media screen and (max-width:450px){
+@media screen and (max-width:414px){
 
     h1{
 
