@@ -25,8 +25,10 @@ const finalMiss = document.getElementById("finalMiss");
 const averageReaction = document.getElementById("averageReaction");
 const successRate = document.getElementById("successRate");
 
-const buttonSize = document.getElementById("buttonSize");
-const gameTime = document.getElementById("gameTime");
+//const buttonSize = random;//document.getElementById("buttonSize");
+//const gameTime = 30;//document.getElementById("gameTime");
+
+const GAME_TIME = 30;
 
 const userId = document.getElementById("userId");
 const hand = document.getElementById("hand");
@@ -87,7 +89,7 @@ startBtn.addEventListener("pointerdown", () => {
     records = [];
     missRecords = [];
 
-    remainTime = Number(gameTime.value);
+   remainTime = GAME_TIME;
 
     scoreText.textContent = score;
     missText.textContent = miss;
@@ -163,25 +165,16 @@ function startGame() {
 
 }
 
-
 // =========================
 // ターゲット移動
 // =========================
 
 function moveTarget() {
 
-    if (buttonSize.value === "random") {
-
-        const sizes = [50, 70, 90];
-
-        targetSize =
-            sizes[Math.floor(Math.random() * sizes.length)];
-
-    } else {
-
-        targetSize = Number(buttonSize.value);
-
-    }
+    // 40～70pxの範囲でランダム
+    // ターゲットが出るたびに新しいサイズになる
+    targetSize =
+        Math.floor(Math.random() * 41) + 40;
 
     target.style.width = targetSize + "px";
     target.style.height = targetSize + "px";
@@ -216,7 +209,6 @@ function moveTarget() {
     target.style.top = y + "px";
 
     appearTime = performance.now();
-
 }
 
 
