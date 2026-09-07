@@ -36,8 +36,9 @@ const gender = document.getElementById("gender");
 const age = document.getElementById("age");
 const height = document.getElementById("height");
 
-const shopBtn =
-    document.getElementById("shopBtn");
+const copyLogBtn = document.getElementById("copyLogBtn");
+const log = document.getElementById("log");
+const shopBtn = document.getElementById("shopBtn");
 
 
 // =========================
@@ -51,11 +52,16 @@ let remainTime = 30;
 
 let timer = null;
 let appearTime = 0;
+let gameStartTime = 0;
 
 let targetSize = 70;
 
 let records = [];
 let missRecords = [];
+
+let tapLogs = [];
+
+
 
 let participant = {
     id: "",
@@ -88,6 +94,8 @@ startBtn.addEventListener("pointerdown", () => {
 
     records = [];
     missRecords = [];
+    tapLogs = [];
+
 
    remainTime = GAME_TIME;
 
@@ -149,6 +157,8 @@ function startCountdown() {
 
 function startGame() {
 
+    gameStartTime = performance.now();
+    
     moveTarget();
 
     timer = setInterval(() => {
@@ -220,6 +230,34 @@ target.addEventListener("pointerdown", (e) => {
 
     e.stopPropagation();
 
+    const rect =
+        gameArea.getBoundingClientRect();
+
+    const tapX =
+        Math.round(e.clientX - rect.left);
+
+    const tapY =
+        Math.round(e.clientY - rect.top);
+
+    const timestamp =
+        new Date().toISOString();
+
+    const elapsedTime =
+        Math.round(
+            performance.now() - gameStartTime
+        );
+
+    // 全タップ記録
+    tapLogs.push({
+        no: tapLogs.length + 1,
+        x: tapX,
+        y: tapY,
+        hit: "Success",
+        elapsedTime: elapsedTime,
+        timestamp: timestamp
+    });
+
+    // 反応時間
     const reaction =
         Math.round(
             performance.now() - appearTime
@@ -228,15 +266,6 @@ target.addEventListener("pointerdown", (e) => {
     score++;
 
     scoreText.textContent = score;
-
-    const rect =
-        gameArea.getBoundingClientRect();
-
-    const tapX =
-        e.clientX - rect.left;
-
-    const tapY =
-        e.clientY - rect.top;
 
     records.push({
 
@@ -250,11 +279,8 @@ target.addEventListener("pointerdown", (e) => {
         targetY:
             parseFloat(target.style.top),
 
-        tapX:
-            Math.round(tapX),
-
-        tapY:
-            Math.round(tapY),
+        tapX: tapX,
+        tapY: tapY,
 
         size: targetSize,
 
@@ -264,9 +290,7 @@ target.addEventListener("pointerdown", (e) => {
         screenHeight:
             window.innerHeight,
 
-        timestamp:
-            new Date().toISOString()
-
+        timestamp: timestamp
     });
 
     moveTarget();
@@ -280,28 +304,47 @@ target.addEventListener("pointerdown", (e) => {
 
 gameArea.addEventListener("pointerdown", (e) => {
 
-    if (e.target === target) {
+    const rect = gameArea.getBoundingClientRect();
+
+    // gameArea左上を(0,0)とした座標
+    const tapX = Math.round(e.clientX - rect.left);
+    const tapY = Math.round(e.clientY - rect.top);
+
+    // タップした時刻
+    const timestamp = new Date().toISOString();
+
+    // 測定開始から何ms後のタップか
+    const elapsedTime = Math.round(
+        performance.now() - gameStartTime
+    );
+
+    // ターゲットをタップしたか
+    const hit = e.target === target;
+
+    // 全タップを記録
+    tapLogs.push({
+        no: tapLogs.length + 1,
+        x: tapX,
+        y: tapY,
+        hit: hit ? "Success" : "Miss",
+        elapsedTime: elapsedTime,
+        timestamp: timestamp
+    });
+
+    // ターゲットをタップした場合
+    if (hit) {
         return;
     }
 
+    // ミスタップ
     miss++;
 
     missText.textContent = miss;
 
-    const rect =
-        gameArea.getBoundingClientRect();
-
     missRecords.push({
 
-        tapX:
-            Math.round(
-                e.clientX - rect.left
-            ),
-
-        tapY:
-            Math.round(
-                e.clientY - rect.top
-            ),
+        tapX: tapX,
+        tapY: tapY,
 
         screenWidth:
             window.innerWidth,
@@ -310,8 +353,7 @@ gameArea.addEventListener("pointerdown", (e) => {
             window.innerHeight,
 
         timestamp:
-            new Date().toISOString()
-
+            timestamp
     });
 
 });
@@ -676,6 +718,51 @@ downloadBtn.addEventListener(
 
     }
 );
+
+copyLogBtn.addEventListener("pointerdown", async () => {
+
+    if (tapLogs.length === 0) {
+        alert("タップ記録がありません。");
+        return;
+    }
+
+    let text =
+        "No\tX\tY\ttype\t経過時間(ms)\t日時\n";
+
+    tapLogs.forEach(record => {
+
+        text +=
+            `${record.no}\t` +
+            `${record.x}\t` +
+            `${record.y}\t` +
+            `${record.hit}\t` +
+            `${record.elapsedTime}\t` +
+            `${record.timestamp}\n`;
+
+    });
+
+    log.value = text;
+
+    try {
+
+        await navigator.clipboard.writeText(text);
+
+        alert("タップ記録をコピーしました。");
+
+    } catch (error) {
+
+        // Clipboard APIが使えない場合の予備処理
+        log.style.display = "block";
+        log.select();
+
+        document.execCommand("copy");
+
+        log.style.display = "none";
+
+        alert("タップ記録をコピーしました。");
+    }
+
+});
 
 
 // =========================
