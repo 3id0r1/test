@@ -971,15 +971,22 @@ textarea {
     font-size: 10px;
 }
 
-/* 左右配置時のコンテンツとメニューの重なりを軽減 */
-.adaptive-ui.adaptive-menu-left .container {
+/* 商品一覧ページだけ左右配置メニュー用の余白を追加 */
+/*
+body.adaptive-ui.adaptive-menu-left:has(.bottom-nav) .container {
     padding-left: 82px;
+}*/
+
+/* お気に入りページは左右配置でも通常の余白に戻す */
+body.adaptive-ui.adaptive-menu-left:not(:has(.bottom-nav)) .container {
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
-.adaptive-ui.adaptive-menu-right .container {
-    padding-right: 82px;
+body.adaptive-ui.adaptive-menu-right:not(:has(.bottom-nav)) .container {
+    padding-left: 16px;
+    padding-right: 16px;
 }
-
 /* 商品一覧は適応UIでも必ず2列 */
 .adaptive-ui.adaptive-medium .grid,
 .adaptive-ui.adaptive-large .grid {

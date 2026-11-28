@@ -175,20 +175,19 @@ document.addEventListener("DOMContentLoaded", () => {
   modeLabel.textContent =
     `適応UI：ON｜${uiSize}｜${missMode}｜${position}`;
 
-  modeLabel.style.cssText = `
+modeLabel.style.cssText = `
     position: fixed;
-    top: 8px;
-    right: 8px;
+    left: 8px;
+    bottom: 8px;
     z-index: 99999;
-    background: #222;
+    background: rgba(34, 34, 34, 0.8);
     color: white;
-    padding: 8px 10px;
-    border-radius: 6px;
-    font-size: 11px;
-    opacity: 0.9;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 10px;
+    opacity: 0.85;
     pointer-events: none;
-  `;
-
+`;
   document.body.appendChild(modeLabel);
 
   // ========================================

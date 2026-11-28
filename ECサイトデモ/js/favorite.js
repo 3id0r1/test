@@ -60,6 +60,7 @@ function renderFavorites() {
     <i class="fa-solid fa-heart"></i>
 
 </button>
+</div>
 
         `;
 
