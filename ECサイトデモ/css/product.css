@@ -1259,3 +1259,33 @@ body.adaptive-ui .size-layout {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 12px;
 }
+
+/* iPhone Safariのボタン標準装飾・青いタップ表示を抑制 */
+.back-btn,
+.icon-btn,
+.wish-button,
+.cart-button {
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+}
+
+/* ヘッダーボタン */
+.back-btn,
+.icon-btn {
+    background-color: #fff;
+    color: #111;
+}
+
+/* お気に入りボタン */
+.wish-button {
+    background-color: #fff;
+    color: #111;
+}
+
+/* カートボタン */
+.cart-button {
+    background-color: #111;
+    color: #fff;
+}
