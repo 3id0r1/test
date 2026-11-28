@@ -192,3 +192,19 @@
         align-items: center;
     }
 }
+/* 適応UIでも空のお気に入りを中央に配置 */
+.adaptive-ui .favorite-list:has(.empty-cart) {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+.adaptive-ui .favorite-list .empty-cart {
+    width: 100% !important;
+    margin: 0 auto !important;
+    text-align: center !important;
+    align-items: center !important;
+    box-sizing: border-box;
+}
