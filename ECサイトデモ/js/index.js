@@ -2,6 +2,10 @@
 // 商品データ
 // =======================
 
+// =======================
+// 商品データ
+// =======================
+
 const newProducts = [
     {
         id: 1,
@@ -17,6 +21,12 @@ const newProducts = [
             "img/p2.png",
             "img/p3.png",
             "img/p4.png"
+        ],
+
+        colors: [
+            { name: "ブラック", image: "img/p1.png" },
+            { name: "グレー", image: "img/p2.png" },
+            { name: "ピンク", image: "img/p3.png" }
         ]
     },
 
@@ -27,8 +37,13 @@ const newProducts = [
         price: 3980,
         category: "トップス",
         image: "img/i2.png",
-        rating: 4.5,
-        reviews: 128
+
+        colors: [
+             { name: "ホワイト", image: "img/i2.png" },
+            { name: "ブルー", image: "img/i2-2.jpg" },
+            { name: "ストライプ", image: "img/i2-3.jpg" },
+             { name: "ドット", image: "img/i2-4.jpg" }
+        ]
     },
 
     {
@@ -38,8 +53,11 @@ const newProducts = [
         price: 7260,
         category: "アウター",
         image: "img/i3.png",
-        rating: 4.7,
-        reviews: 96
+
+        colors: [
+            { name: "ブルー", image: "img/i3.png" },
+            { name: "ウォッシャブル", image: "img/i3-2.jpg" }
+        ]
     }
 ];
 
@@ -51,8 +69,12 @@ const rankingProducts = [
         price: 5280,
         category: "パンツ",
         image: "img/i4.png",
-        rating: 4.6,
-        reviews: 214
+
+        colors: [
+            { name: "ブラック", image: "img/i4.png" },
+            { name: "ベージュ", image: "img/i4-2.jpg" },
+             { name: "ネイビー", image: "img/i4-3.jpg" }
+        ]
     },
 
     {
@@ -62,8 +84,11 @@ const rankingProducts = [
         price: 4290,
         category: "パンツ",
         image: "img/i5.png",
-        rating: 4.4,
-        reviews: 87
+
+        colors: [
+            { name: "カーキ", image: "img/i5.png" },
+           // { name: "ブラック", image: "img/i5-black.png" }
+        ]
     },
 
     {
@@ -73,12 +98,15 @@ const rankingProducts = [
         price: 5980,
         category: "トップス",
         image: "img/i6.png",
-        rating: 4.9,
-        reviews: 302
+
+        colors: [
+            { name: "ネイビー", image: "img/i6.png" },
+            { name: "ホワイト", image: "img/i6-2.jpg" },
+            { name: "グレー", image: "img/i6-3.jpg" },
+            { name: "ワイン\nレッド", image: "img/i6-4.jpg" }
+        ]
     }
 ];
-
-
 // =======================
 // 全商品
 // =======================

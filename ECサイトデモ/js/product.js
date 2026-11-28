@@ -214,7 +214,8 @@ const track = document.querySelector(".slider-track");
 const images = document.querySelectorAll(".slider-track img");
 const dots = document.querySelectorAll(".dots span");
 
-const colorBtns = document.querySelectorAll(".color-item");
+const colorList = document.querySelector("#colorList");
+let colorBtns = [];
 const sizeSelect = document.querySelector("#sizeSelect");
 const sizeButtons = document.querySelectorAll(".size-button");
 const favoriteBtns = document.querySelectorAll(
@@ -378,32 +379,94 @@ if (productReviews) {
 
 
 /* ===============================
-   商品画像
+   商品画像・カラー
 =============================== */
 
-// 商品に複数画像がある場合はすべて使用
-let productImages = [];
+// 商品ごとのカラー情報を取得
+let productColors = [];
 
-if (Array.isArray(product.images) && product.images.length > 0) {
-    productImages = product.images.filter(
-        (image) => typeof image === "string" && image.length > 0
+if (Array.isArray(product.colors)) {
+    productColors = product.colors.filter(color =>
+        color &&
+        typeof color.name === "string" &&
+        typeof color.image === "string"
     );
 }
 
-// 画像が1枚の場合
-else if (typeof product.image === "string" && product.image.length > 0) {
-    productImages = [product.image];
+// スライド画像
+let productImages = [];
+
+// カラー情報がある場合
+if (productColors.length > 0) {
+
+    // HTMLの画像枠数に合わせる
+    productColors = productColors.slice(0, images.length);
+
+    productImages = productColors.map(color => color.image);
+
+    // カラー選択を生成
+    if (colorList) {
+
+        colorList.innerHTML = "";
+
+        productColors.forEach((color, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+            button.className = "color-item";
+            button.dataset.slide = index;
+
+            if (index === 0) {
+                button.classList.add("active");
+            }
+
+            const img = document.createElement("img");
+            img.src = color.image;
+            img.alt = color.name;
+
+            const span = document.createElement("span");
+            span.textContent = color.name;
+
+            button.appendChild(img);
+            button.appendChild(span);
+
+            colorList.appendChild(button);
+        });
+    }
+
+} else {
+
+    // カラー情報がない商品は従来の商品画像を使用
+    if (Array.isArray(product.images) && product.images.length > 0) {
+
+        productImages = product.images.filter(
+            image => typeof image === "string" && image.length > 0
+        );
+
+    } else if (typeof product.image === "string" && product.image.length > 0) {
+
+        productImages = [product.image];
+    }
+
+    // カラー選択欄を非表示
+    const colorSection = colorList?.closest(".option-section");
+
+    if (colorSection) {
+        colorSection.style.display = "none";
+    }
 }
 
-// HTMLに用意された画像枠の数に合わせる
+// カラー選択ボタンを取得
+colorBtns = document.querySelectorAll(".color-item");
+
+// HTMLの画像枠数に合わせる
 const visibleImageCount = Math.min(
     productImages.length,
     images.length
 );
 
 productImages = productImages.slice(0, visibleImageCount);
-
-
 /* ===============================
    現在のスライド
 =============================== */

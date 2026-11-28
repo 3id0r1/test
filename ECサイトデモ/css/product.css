@@ -67,9 +67,8 @@ body {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center;
     display: block;
-    user-select: none;
-    -webkit-user-drag: none;
 }
 
 /* =========================
@@ -250,10 +249,11 @@ body {
 }
 
 .color-item span {
-    display: block;
+    white-space: pre-line;
+    word-break: normal;
+    overflow-wrap: normal;
     text-align: center;
-    padding: 10px 4px;
-    font-size: 13px;
+    line-height: 1.4;
 }
 
 /* =========================
@@ -790,7 +790,6 @@ body.adaptive-ui .slider-track .slide {
     object-fit: cover;
     object-position: center;
 }
-
 /* 商品情報 */
 body.adaptive-ui .product-info {
     padding: 24px 20px;
