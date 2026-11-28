@@ -218,9 +218,15 @@ const colorBtns = document.querySelectorAll(".color-item");
 const sizeSelect = document.querySelector("#sizeSelect");
 const sizeButtons = document.querySelectorAll(".size-button");
 const favoriteBtns = document.querySelectorAll(
-    ".favorite-btn, .wish-button"
+    ".wish-button"
 );
+const favoritePageBtn = document.querySelector(".favorite-page-btn");
 
+if (favoritePageBtn) {
+    favoritePageBtn.addEventListener("click", () => {
+        location.href = "favorite.html";
+    });
+}
 const cartButton = document.querySelector(".cart-button");
 const backButton = document.querySelector(".back-btn");
 const cartIcon = document.querySelector(".cart-btn");

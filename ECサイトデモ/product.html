@@ -27,7 +27,7 @@
 
         <div class="header-actions">
 
-            <button class="icon-btn favorite-btn">
+            <button type="button" class="icon-btn favorite-page-btn">
                 <i class="fa-regular fa-heart"></i>
             </button>
 
@@ -186,37 +186,37 @@
 
         </section>
 
-<div class="option-section size-section">
-    <div class="size-layout">
+        <div class="option-section size-section">
+            <div class="size-layout">
 
-        <!-- 通常UI用 -->
-        <div class="size-area">
-            <h2>サイズ</h2>
+                <!-- 通常UI用 -->
+                <div class="size-area">
+                    <h2>サイズ</h2>
 
-            <div class="size-buttons">
-                <button type="button" class="size-button" data-size="S">S</button>
-                <button type="button" class="size-button active" data-size="M">M</button>
-                <button type="button" class="size-button" data-size="L">L</button>
+                    <div class="size-buttons">
+                        <button type="button" class="size-button" data-size="S">S</button>
+                        <button type="button" class="size-button active" data-size="M">M</button>
+                        <button type="button" class="size-button" data-size="L">L</button>
+                    </div>
+
+                    <!-- 適応UI用 -->
+                    <select id="sizeSelect" class="size-select">
+                        <option value="S">S</option>
+                        <option value="M" selected>M</option>
+                        <option value="L">L</option>
+                    </select>
+                </div>
+
+                <!-- 適応UI用 -->
+                <div class="stock-area">
+                    <h2>在庫状況</h2>
+                    <div class="stock-status">在庫あり</div>
+                </div>
+
             </div>
-
-            <!-- 適応UI用 -->
-            <select id="sizeSelect" class="size-select">
-                <option value="S">S</option>
-                <option value="M" selected>M</option>
-                <option value="L">L</option>
-            </select>
         </div>
 
-        <!-- 適応UI用 -->
-        <div class="stock-area">
-            <h2>在庫状況</h2>
-            <div class="stock-status">在庫あり</div>
-        </div>
-
-    </div>
-</div>
-
-</section>
+        </section>
 
         <!-- =========================
              商品説明

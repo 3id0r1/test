@@ -1260,7 +1260,7 @@ body.adaptive-ui .size-layout {
     gap: 12px;
 }
 
-/* iPhone Safariのボタン標準装飾・青いタップ表示を抑制 */
+/* iPhone Safariの標準ボタン装飾を調整 */
 .back-btn,
 .icon-btn,
 .wish-button,
@@ -1268,24 +1268,34 @@ body.adaptive-ui .size-layout {
     -webkit-appearance: none;
     appearance: none;
     -webkit-tap-highlight-color: transparent;
-    -webkit-touch-callout: none;
 }
 
-/* ヘッダーボタン */
+/* 戻るボタン・右上の各アイコンボタン */
 .back-btn,
 .icon-btn {
-    background-color: #fff;
+    background: #fff;
     color: #111;
 }
 
-/* お気に入りボタン */
+/* 下部のお気に入り登録ボタン */
 .wish-button {
-    background-color: #fff;
+    background: #fff;
     color: #111;
 }
 
-/* カートボタン */
-.cart-button {
-    background-color: #111;
-    color: #fff;
+/* お気に入り登録済みのピンク色は既存のJS・CSSに任せる */
+
+/* 左下のお気に入りハート */
+.wish-button i {
+    color: white;
+}
+
+.wish-button i {
+    color: #000;
+    -webkit-text-stroke: 0;
+}
+
+/* お気に入り登録済み */
+.wish-button.active i {
+    color: #ff69a4;
 }
