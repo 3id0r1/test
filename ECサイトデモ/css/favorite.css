@@ -157,3 +157,18 @@
     min-height: 52px;
     font-size: 26px;
 }
+/* お気に入りが空のときは画面中央に表示 */
+.favorite-list:has(.empty-cart) {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.favorite-list .empty-cart {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+    align-items: center;
+    margin: 0 auto;
+}
