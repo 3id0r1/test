@@ -54,7 +54,7 @@
 
             </select>
 
-          <!--  <label>測定時間</label>
+            <!--  <label>測定時間</label>
 
             <select id="gameTime">
 
@@ -215,10 +215,10 @@
 
 
             <button id="copyLogBtn">
-                 タップ記録をコピー
-                </button>
+                タップ記録をコピー
+            </button>
 
-                <textarea id="log" style="display:none;"></textarea>
+            <textarea id="log" style="display:none;"></textarea>
 
             <button id="downloadBtn">
 
@@ -238,11 +238,31 @@
 
         </div>
 
+        <button id="applyAdaptiveUI" type="button">
+            適応UIを適用する
+        </button>
     </div>
 
     <script src="script.js">
 
     </script>
+<script>
+document.getElementById("applyAdaptiveUI")
+    .addEventListener("click", () => {
+        const saved = localStorage.getItem("adaptiveProfile");
+
+        if (!saved) {
+            alert("測定結果が保存されていません。");
+            return;
+        }
+
+        // ボタンを押したときに初めて適応UIを有効化
+        localStorage.setItem("adaptiveUIMode", "on");
+
+        // ECサイトへ移動
+        window.location.href = "../ECサイトデモ/index.html";
+    });
+</script>
 
 </body>
 
