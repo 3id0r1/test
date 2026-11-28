@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>商品詳細</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/product.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- =========================
+         Header
+    ========================== -->
+
+    <header class="header">
+
+        <button class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="header-actions">
+
+            <button class="icon-btn favorite-btn">
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <button class="icon-btn cart-btn">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- =========================
+             商品画像
+        ========================== -->
+
+        <section class="gallery">
+
+            <div class="slider">
+
+                <div class="slider-track">
+
+                    <img class="slide active" alt="商品画像1">
+                    <img class="slide" alt="商品画像2">
+                    <img class="slide" alt="商品画像3">
+                    <!--<img class="slide" alt="商品画像4">-->
+
+                </div>
+
+            </div>
+
+
+            <!-- ドット -->
+
+            <div class="dots">
+
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             商品情報
+        ========================== -->
+
+        <section class="product-info">
+
+            <p class="brand" id="productBrand"></p>
+
+            <h1 class="product-title" id="productName"></h1>
+
+            <div class="rating">
+
+                <i class="fa-solid fa-star"></i>
+
+                <span id="productRating">
+                    0
+                </span>
+
+                <small>
+                    (<span id="productReviews">0</span>件)
+                </small>
+
+            </div>
+
+            <div class="price" id="productPrice"></div>
+
+        </section>
+
+
+        <!-- =========================
+             配送
+        ========================== -->
+
+        <section class="shipping card">
+
+            <div class="row">
+
+                <i class="fa-solid fa-truck"></i>
+
+                <div>
+
+                    <h3>配送</h3>
+
+                    <p>
+                        通常1〜3日で発送予定
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             カラー
+        ========================== -->
+
+        <section class="option-section">
+
+            <div class="section-head">
+
+                <h2>カラー</h2>
+
+                <span>
+                    選択してください
+                </span>
+
+            </div>
+
+
+            <div class="color-list">
+
+                <button type="button" class="color-item active" data-slide="0">
+
+                    <img src="img/p1.png" alt="ブラック">
+
+                    <span>
+                        ブラック
+                    </span>
+
+                </button>
+
+
+                <button type="button" class="color-item" data-slide="1">
+
+                    <img src="img/p2.png" alt="グレー">
+
+                    <span>
+                        グレー
+                    </span>
+
+                </button>
+
+
+                <button type="button" class="color-item" data-slide="2">
+
+                    <img src="img/p3.png" alt="ピンク">
+
+                    <span>
+                        ピンク
+                    </span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+<div class="option-section size-section">
+    <div class="size-layout">
+
+        <!-- 通常UI用 -->
+        <div class="size-area">
+            <h2>サイズ</h2>
+
+            <div class="size-buttons">
+                <button type="button" class="size-button" data-size="S">S</button>
+                <button type="button" class="size-button active" data-size="M">M</button>
+                <button type="button" class="size-button" data-size="L">L</button>
+            </div>
+
+            <!-- 適応UI用 -->
+            <select id="sizeSelect" class="size-select">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+            </select>
+        </div>
+
+        <!-- 適応UI用 -->
+        <div class="stock-area">
+            <h2>在庫状況</h2>
+            <div class="stock-status">在庫あり</div>
+        </div>
+
+    </div>
+</div>
+
+</section>
+
+        <!-- =========================
+             商品説明
+        ========================== -->
+
+        <section class="description card">
+
+            <h2>
+                商品説明
+            </h2>
+
+            <p>
+                ゆったりとしたシルエットで、
+                カジュアルからストリートまで
+                幅広く着回せる人気ジャケットです。
+            </p>
+
+        </section>
+
+
+        <!-- =========================
+             レビュー
+        ========================== -->
+
+        <section class="review card">
+
+            <div class="review-header">
+
+                <h2>
+                    レビュー
+                </h2>
+
+                <a href="#">
+                    すべて見る
+                </a>
+
+            </div>
+
+
+            <div class="review-item">
+
+                <strong>
+                    ★★★★★
+                </strong>
+
+                <p>
+                    サイズ感も良く、
+                    生地もしっかりしていました！
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =========================
+             おすすめ
+        ========================== -->
+
+        <section class="recommend">
+
+            <div class="section-head">
+
+                <h2>
+                    おすすめ商品
+                </h2>
+
+            </div>
+
+
+            <div class="recommend-list">
+
+                <a href="#" class="recommend-item">
+
+                    <img src="img/i5.png" alt="カーゴパンツ">
+
+                    <p>
+                        カーゴパンツ
+                    </p>
+
+                    <strong>
+                        ¥4,290
+                    </strong>
+
+                </a>
+
+
+                <a href="#" class="recommend-item">
+
+                    <img src="img/i6.png" alt="スウェット">
+
+                    <p>
+                        スウェット
+                    </p>
+
+                    <strong>
+                        ¥3,990
+                    </strong>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================
+         購入バー
+    ========================== -->
+
+    <footer class="purchase-bar">
+
+        <button type="button" class="wish-button">
+
+            <i class="fa-regular fa-heart"></i>
+
+        </button>
+
+
+        <button type="button" class="cart-button">
+            カートに入れる
+        </button>
+
+    </footer>
+
+
+    <!-- カート追加ダイアログ -->
+    <div class="cart-dialog" id="cartDialog">
+        <div class="cart-dialog-box">
+            <div class="cart-dialog-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <h3>カートに追加しました</h3>
+
+            <p>商品がカートに追加されました。</p>
+
+            <button id="cartDialogOk">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <script src="js/product.js"></script>
+    <script src="js/adaptive-ui.js"></script>
+
+</body>
+
+</html>

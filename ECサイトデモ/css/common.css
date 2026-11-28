@@ -1,0 +1,999 @@
+
+/* =========================================================
+   SHOP - common.css
+   通常UI + 適応UI
+   ========================================================= */
+
+
+/* =========================================================
+   Reset
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   Base
+   ========================================================= */
+
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    overflow-x: hidden;
+
+    font-family:
+        "Helvetica Neue",
+        "Noto Sans JP",
+        sans-serif;
+
+    background: #f7f7f7;
+    color: #111;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+
+/* =========================================================
+   Variables
+   ========================================================= */
+
+:root {
+    --main: #111111;
+    --sub: #666666;
+    --line: #e8e8e8;
+    --bg: #f7f7f7;
+    --white: #ffffff;
+    --blue: #2962ff;
+    --red: #ff3b30;
+    --radius: 14px;
+
+    /* 適応UI用 */
+    --adaptive-scale: 1;
+    --adaptive-gap: 14px;
+    --adaptive-padding: 10px;
+}
+
+
+/* =========================================================
+   Images
+   ========================================================= */
+
+img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================================================
+   Links
+   ========================================================= */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================================
+   Buttons
+   ========================================================= */
+
+button {
+    border: none;
+    outline: none;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+
+/* =========================================================
+   Inputs
+   ========================================================= */
+
+input,
+select,
+textarea {
+    font: inherit;
+    outline: none;
+}
+
+
+/* =========================================================
+   Header
+   ========================================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+
+    height: 60px;
+    background: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.header i {
+    font-size: 22px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 700;
+
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+
+/* =========================================================
+   Container
+   ========================================================= */
+
+.container {
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
+
+    padding: 16px;
+    padding-bottom: 100px;
+}
+
+
+/* =========================================================
+   Search
+   ========================================================= */
+
+.search {
+    width: 100%;
+    min-height: 46px;
+
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 14px;
+}
+
+.search i {
+    color: #777;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.search input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 14px;
+    color: #111;
+}
+
+.search input::placeholder {
+    color: #999;
+}
+
+
+/* =========================================================
+   Cards
+   ========================================================= */
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   Section
+   ========================================================= */
+
+.section {
+    margin-top: 20px;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+
+/* =========================================================
+   Grid
+   ========================================================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+
+/* =========================================================
+   Product Card
+   ========================================================= */
+
+.product {
+    position: relative;
+    min-width: 0;
+
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.product-image {
+    aspect-ratio: 1;
+    background: #eee;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-body {
+    padding: 10px;
+}
+
+.product-brand {
+    font-size: 12px;
+    color: #777;
+    line-height: 1.4;
+}
+
+.product-name {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.product-price {
+    margin-top: 8px;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.product-heart {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    background: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+}
+
+
+/* =========================================================
+   Bottom Navigation
+   ========================================================= */
+
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 430px;
+    height: 70px;
+
+    background: #fff;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+
+    border-top: 1px solid var(--line);
+    padding-bottom: env(safe-area-inset-bottom);
+
+    z-index: 999;
+}
+
+.bottom-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 52px;
+    min-height: 52px;
+
+    font-size: 11px;
+    color: #777;
+    gap: 4px;
+}
+
+.bottom-nav a.active {
+    color: #000;
+}
+
+.bottom-nav i {
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   Primary Button
+   ========================================================= */
+
+.btn {
+    width: 100%;
+    height: 54px;
+
+    background: #111;
+    color: #fff;
+
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+
+/* =========================================================
+   Blue Button
+   ========================================================= */
+
+.btn-blue {
+    background: #2962ff;
+}
+
+
+/* =========================================================
+   Badge
+   ========================================================= */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 4px 10px;
+    border-radius: 999px;
+
+    background: #eee;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   Utilities
+   ========================================================= */
+
+.mt10 {
+    margin-top: 10px;
+}
+
+.mt20 {
+    margin-top: 20px;
+}
+
+.mt30 {
+    margin-top: 30px;
+}
+
+.mb10 {
+    margin-bottom: 10px;
+}
+
+.mb20 {
+    margin-bottom: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.flex {
+    display: flex;
+    align-items: center;
+}
+
+.space-between {
+    justify-content: space-between;
+}
+
+.hidden {
+    display: none;
+}
+
+
+/* =========================================================
+   Cart Badge
+   ========================================================= */
+
+.cart-badge {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+
+    border-radius: 999px;
+    background: #ff3b30;
+    color: #fff;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+
+    box-sizing: border-box;
+    z-index: 10;
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   適応UI - Base
+   通常時には適用しない
+   ========================================================= */
+
+.adaptive-ui {
+    --adaptive-scale: 1;
+    --adaptive-gap: 14px;
+    --adaptive-padding: 10px;
+}
+
+
+/* =========================================================
+   適応UI - 反応時間：中程度
+   ========================================================= */
+
+.adaptive-ui.adaptive-medium {
+    --adaptive-scale: 1.08;
+    --adaptive-gap: 16px;
+    --adaptive-padding: 12px;
+}
+
+/* Search */
+
+.adaptive-ui.adaptive-medium .search {
+    min-height: 50px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+.adaptive-ui.adaptive-medium .search input {
+    font-size: 15px;
+}
+
+/* Section */
+
+.adaptive-ui.adaptive-medium .section {
+    margin-top: 22px;
+}
+
+/* Grid */
+
+.adaptive-ui.adaptive-medium .grid {
+    gap: var(--adaptive-gap);
+}
+
+/* Product */
+
+.adaptive-ui.adaptive-medium .product-body {
+    padding: 12px;
+}
+
+.adaptive-ui.adaptive-medium .product-name {
+    font-size: 15px;
+}
+
+.adaptive-ui.adaptive-medium .product-price {
+    font-size: 19px;
+}
+
+/* Bottom navigation */
+
+.adaptive-ui.adaptive-medium .bottom-nav {
+    height: 74px;
+}
+
+.adaptive-ui.adaptive-medium .bottom-nav a {
+    min-width: 56px;
+    min-height: 56px;
+}
+
+/* Cart */
+
+.adaptive-ui.adaptive-medium .cart-btn {
+    font-size: 24px;
+}
+
+
+/* =========================================================
+   適応UI - 反応時間：遅い
+   商品一覧は2列を維持
+   ========================================================= */
+
+/* Search */
+
+.adaptive-ui.adaptive-large .search {
+    min-height: 54px;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: 14px;
+}
+
+.adaptive-ui.adaptive-large .search i {
+    font-size: 18px;
+}
+
+.adaptive-ui.adaptive-large .search input {
+    font-size: 16px;
+}
+
+/* Section */
+
+.adaptive-ui.adaptive-large .section {
+    margin-top: 26px;
+}
+
+.adaptive-ui.adaptive-large .section-title {
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+/* Grid：通常と同じ2列 */
+
+.adaptive-ui.adaptive-large .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--adaptive-gap);
+}
+
+/* Product */
+
+.adaptive-ui.adaptive-large .product {
+    min-width: 0;
+    border-radius: 16px;
+}
+
+.adaptive-ui.adaptive-large .product-body {
+    padding: 14px;
+}
+
+.adaptive-ui.adaptive-large .product-brand {
+    font-size: 13px;
+}
+
+.adaptive-ui.adaptive-large .product-name {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.adaptive-ui.adaptive-large .product-price {
+    margin-top: 10px;
+    font-size: 20px;
+}
+
+/* Product image */
+
+.adaptive-ui.adaptive-large .product-image {
+    aspect-ratio: 1;
+}
+
+/* Heart */
+
+.adaptive-ui.adaptive-large .product-heart {
+    width: 42px;
+    height: 42px;
+    right: 12px;
+    top: 12px;
+}
+
+.adaptive-ui.adaptive-large .product-heart i {
+    font-size: 18px;
+}
+
+/* Bottom navigation：画面下部の横一列を維持 */
+
+.adaptive-ui.adaptive-large .bottom-nav {
+    height: 76px;
+}
+
+.adaptive-ui.adaptive-large .bottom-nav a {
+    min-width: 56px;
+    min-height: 56px;
+    font-size: 12px;
+}
+
+.adaptive-ui.adaptive-large .bottom-nav i {
+    font-size: 23px;
+}
+
+/* Cart */
+
+.adaptive-ui.adaptive-large .cart-btn {
+    font-size: 26px;
+}
+
+
+/* =========================================================
+   適応UI - ミスタップ率：中程度
+   ========================================================= */
+
+.adaptive-ui.adaptive-medium-miss .section {
+    margin-top: 22px;
+}
+
+/* Category */
+
+.adaptive-ui.adaptive-medium-miss .category {
+    padding: 4px;
+}
+
+/* Buttons：対象要素が存在する場合のみ */
+
+.adaptive-ui.adaptive-medium-miss button {
+    min-height: 48px;
+}
+
+/* Bottom navigation */
+
+.adaptive-ui.adaptive-medium-miss .bottom-nav a {
+    min-width: 54px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+
+/* =========================================================
+   適応UI - ミスタップ率：高い
+   ========================================================= */
+
+.adaptive-ui.adaptive-high-miss .section {
+    margin-top: 24px;
+}
+
+/* Category */
+
+.adaptive-ui.adaptive-high-miss .category {
+    padding: 6px;
+}
+
+/* Buttons */
+
+.adaptive-ui.adaptive-high-miss button {
+    min-height: 50px;
+}
+
+/* Search */
+
+.adaptive-ui.adaptive-high-miss .search {
+    min-height: 52px;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+/* Bottom navigation：横並びを維持 */
+
+.adaptive-ui.adaptive-high-miss .bottom-nav {
+    height: 76px;
+}
+
+.adaptive-ui.adaptive-high-miss .bottom-nav a {
+    min-width: 56px;
+    min-height: 56px;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+.adaptive-ui.adaptive-high-miss .bottom-nav i {
+    font-size: 23px;
+}
+
+
+/* =========================================================
+   利き手：右
+   既存クラス名を維持
+   ========================================================= */
+
+.adaptive-ui.adaptive-right .cart-btn {
+    margin-right: 4px;
+}
+
+
+/* =========================================================
+   利き手：左
+   既存クラス名を維持
+   ========================================================= */
+
+.adaptive-ui.adaptive-left .cart-btn {
+    margin-left: 4px;
+}
+
+
+/* =========================================================
+   商品ページ用
+   ========================================================= */
+
+.adaptive-ui.adaptive-medium .cart-button {
+    min-height: 58px;
+    font-size: 17px;
+}
+
+.adaptive-ui.adaptive-large .cart-button {
+    min-height: 62px;
+    font-size: 18px;
+}
+
+.adaptive-ui.adaptive-medium .checkout-btn {
+    min-height: 58px;
+    font-size: 17px;
+}
+
+.adaptive-ui.adaptive-large .checkout-btn {
+    min-height: 62px;
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   商品購入バー
+   ========================================================= */
+
+.adaptive-ui.adaptive-right .purchase-bar {
+    padding-right: 16px;
+    padding-left: 24px;
+}
+
+.adaptive-ui.adaptive-left .purchase-bar {
+    padding-left: 16px;
+    padding-right: 24px;
+}
+
+
+/* =========================================================
+   商品ページ カートボタン
+   ========================================================= */
+
+.adaptive-ui.adaptive-right .cart-button {
+    margin-left: 10px;
+}
+
+.adaptive-ui.adaptive-left .cart-button {
+    margin-right: 10px;
+}
+
+
+/* =========================================================
+   大きい操作領域
+   適応UIがONのときのみ
+   ========================================================= */
+
+.adaptive-ui.adaptive-large button {
+    min-height: 50px;
+}
+
+
+/* =========================================================
+   タッチ端末向け
+   ========================================================= */
+
+@media (pointer: coarse) {
+    .bottom-nav a {
+        min-height: 52px;
+    }
+
+    .product-heart {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+
+/* =========================================================
+   小さい画面
+   ========================================================= */
+
+@media (max-width: 360px) {
+    body {
+        max-width: 100%;
+    }
+
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .grid {
+        gap: 10px;
+    }
+
+    .product-body {
+        padding: 8px;
+    }
+
+    .product-name {
+        font-size: 13px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .bottom-nav a {
+        min-width: 46px;
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   アニメーション
+   ========================================================= */
+
+.adaptive-ui .search,
+.adaptive-ui .product,
+.adaptive-ui .bottom-nav,
+.adaptive-ui .section {
+    transition:
+        min-height 0.25s ease,
+        gap 0.25s ease,
+        padding 0.25s ease,
+        font-size 0.25s ease;
+}
+
+/* =========================================================
+   下部メニュー：通常は下部、測定結果があれば左右に配置
+   ========================================================= */
+
+/* 通常表示：画面下部に横一列 */
+.bottom-nav {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    width: 100%;
+    max-width: 430px;
+    height: 70px;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--line);
+    z-index: 999;
+    background: #fff;
+}
+
+/* 左側に配置 */
+.adaptive-ui.adaptive-menu-left .bottom-nav {
+    left: 0;
+    right: auto;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+
+    width: 72px;
+    max-width: none;
+    height: auto;
+    min-height: 220px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 4px;
+    border-top: none;
+    border-right: 1px solid var(--line);
+    border-radius: 0 12px 12px 0;
+}
+
+/* 右側に配置 */
+.adaptive-ui.adaptive-menu-right .bottom-nav {
+    left: auto;
+    right: 0;
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+
+    width: 72px;
+    max-width: none;
+    height: auto;
+    min-height: 220px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 4px;
+    border-top: none;
+    border-left: 1px solid var(--line);
+    border-radius: 12px 0 0 12px;
+}
+
+/* 左右配置時も、メニュー内のリンクを縦に整列 */
+.adaptive-ui.adaptive-menu-left .bottom-nav a,
+.adaptive-ui.adaptive-menu-right .bottom-nav a {
+    width: 100%;
+    min-width: 0;
+    min-height: 52px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+    padding: 4px 0;
+    font-size: 10px;
+}
+
+/* 左右配置時のコンテンツとメニューの重なりを軽減 */
+.adaptive-ui.adaptive-menu-left .container {
+    padding-left: 82px;
+}
+
+.adaptive-ui.adaptive-menu-right .container {
+    padding-right: 82px;
+}
+
+/* 商品一覧は適応UIでも必ず2列 */
+.adaptive-ui.adaptive-medium .grid,
+.adaptive-ui.adaptive-large .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+
+/* =========================================================
+   キーボード操作時のフォーカス表示
+   ========================================================= */
+
+.adaptive-ui button:focus-visible,
+.adaptive-ui a:focus-visible,
+.adaptive-ui input:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}

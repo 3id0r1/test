@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SHOP</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/index.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <i class="fa-solid fa-bars"></i>
+
+        <div class="header-title">
+            SHOP
+        </div>
+
+        <i class="fa-solid fa-cart-shopping cart-btn"></i>
+
+    </header>
+
+    <div class="container">
+
+        <!-- Search -->
+        <div class="search">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input type="text" placeholder="商品を検索">
+
+        </div>
+
+        <!-- Category -->
+        <section class="section">
+
+            <h2 class="section-title">
+                カテゴリー
+            </h2>
+
+            <div class="category-list">
+
+                <div class="category" data-category="すべて">
+                    <img src="img/c0.png">
+                    <p>すべて</p>
+                </div>
+
+                <div class="category" data-category="アウター">
+                    <img src="img/c1.png">
+                    <p>アウター</p>
+                </div>
+
+                <div class="category" data-category="トップス">
+                    <img src="img/c2.png">
+                    <p>トップス</p>
+                </div>
+
+                <div class="category" data-category="パンツ">
+                    <img src="img/c3.png">
+                    <p>パンツ</p>
+                </div>
+
+                <div class="category" data-category="シューズ">
+                    <img src="img/c4.png">
+                    <p>シューズ</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- New -->
+        <section class="section">
+
+            <div class="flex space-between">
+
+                <h2 class="section-title">
+                    新着
+                </h2>
+
+                <a href="#">
+                    もっと見る
+                </a>
+
+            </div>
+
+            <!-- JavaScriptが商品を生成 -->
+            <div class="grid" id="newProducts">
+            </div>
+
+        </section>
+
+        <!-- Ranking -->
+        <section class="section">
+
+            <div class="flex space-between">
+
+                <h2 class="section-title">
+                    ランキング
+                </h2>
+
+                <a href="#">
+                    もっと見る
+                </a>
+
+            </div>
+
+            <!-- JavaScriptが商品を生成 -->
+            <div class="grid" id="rankingProducts">
+            </div>
+
+        </section>
+
+    </div>
+
+    <nav class="side-nav">
+
+        <a class="active">
+
+            <i class="fa-solid fa-house"></i>
+
+            ホーム
+
+        </a>
+
+        <a>
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            検索
+
+        </a>
+
+        <a href="favorite.html">
+
+            <i class="fa-regular fa-heart"></i>
+
+            お気に入り
+
+        </a>
+
+        <a>
+
+            <i class="fa-solid fa-user"></i>
+
+            マイページ
+
+        </a>
+
+    </nav>
+
+    <script src="js/index.js"></script>
+    <script src="js/adaptive-ui.js"></script>
+
+</body>
+
+</html>

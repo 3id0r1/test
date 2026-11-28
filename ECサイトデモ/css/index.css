@@ -1,0 +1,1034 @@
+
+/* =========================================================
+   SHOP - index.css
+   トップページ
+   通常UI：商品・カテゴリーは横スライド、下部ナビ
+   適応UI：測定結果に応じてサイズや配置を調整
+   ========================================================= */
+
+
+/* =========================================================
+   ページ全体
+   ========================================================= */
+
+html {
+    width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    width: 100%;
+    max-width: 430px;
+    min-height: 100vh;
+    margin: 0 auto;
+    overflow-x: hidden;
+}
+
+.header,
+.container {
+    width: 100%;
+    max-width: 430px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    padding-bottom: 100px;
+}
+
+.section {
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+    box-sizing: border-box;
+}
+
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.section a {
+    font-size: 13px;
+    color: #2962ff;
+}
+
+
+/* =========================================================
+   検索
+   ========================================================= */
+
+.search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin: 18px 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .04);
+    box-sizing: border-box;
+    transition: padding .25s ease, margin .25s ease;
+}
+
+.search i {
+    color: #999;
+    font-size: 16px;
+    flex-shrink: 0;
+}
+
+.search input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: none;
+    font-size: 15px;
+}
+
+.search input::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================================================
+   バナー
+   ========================================================= */
+
+.banner {
+    margin-bottom: 28px;
+}
+
+.banner img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+
+/* =========================================================
+   カテゴリー：横スライド
+   ========================================================= */
+
+.category-list {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+}
+
+.category-list::-webkit-scrollbar {
+    display: none;
+}
+
+.category {
+    flex: 0 0 90px;
+    width: 90px;
+    min-width: 0;
+    text-align: center;
+    transition: transform .25s ease, padding .25s ease;
+}
+
+.category img {
+    display: block;
+    width: 72px;
+    height: 72px;
+    max-width: none;
+    margin: auto;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #eee;
+    transition: width .25s ease, height .25s ease;
+}
+
+.category p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #555;
+    white-space: nowrap;
+    transition: font-size .25s ease;
+}
+
+
+/* =========================================================
+   商品一覧：横スライド
+   ========================================================= */
+
+.grid {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 10px;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    box-sizing: border-box;
+}
+
+.grid::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =========================================================
+   商品カード
+   ========================================================= */
+
+.product {
+    position: relative;
+    flex: 0 0 180px;
+    width: 180px;
+    min-width: 0;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, .05);
+    scroll-snap-align: start;
+    box-sizing: border-box;
+    transition:
+        flex-basis .25s ease,
+        width .25s ease,
+        border-radius .25s ease;
+    animation: productFade .4s ease;
+}
+
+.product:hover {
+    transform: translateY(-2px);
+}
+
+@keyframes productFade {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   商品画像
+   ========================================================= */
+
+.product-image {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #eee;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+    padding: 5px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   商品情報
+   ========================================================= */
+
+.product-body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.product-brand {
+    font-size: 12px;
+    line-height: 1.4;
+    color: #999;
+}
+
+.product-name {
+    margin-top: 6px;
+    height: 42px;
+    overflow: hidden;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.product-price {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 19px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   お気に入りボタン
+   ========================================================= */
+
+.product-heart {
+    position: absolute;
+    z-index: 2;
+    right: 10px;
+    top: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .12);
+    cursor: pointer;
+    transition:
+        width .25s ease,
+        height .25s ease,
+        left .25s ease,
+        right .25s ease;
+}
+
+.product-heart i {
+    transition: .2s;
+}
+
+.product-heart .fa-regular {
+    color: #000;
+}
+
+.product-heart.active .fa-solid {
+    color: #ff4d8d;
+}
+
+
+/* =========================================================
+   通常UI：画面下部のナビゲーション
+   ========================================================= */
+
+.side-nav {
+    position: fixed;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: 0;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-around;
+    gap: 0;
+
+    width: 100%;
+    max-width: 430px;
+    min-height: 70px;
+    padding: 6px 8px env(safe-area-inset-bottom);
+
+    background: #fff;
+    border-top: 1px solid #e8e8e8;
+    border-radius: 0;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, .05);
+
+    box-sizing: border-box;
+    z-index: 1000;
+}
+
+.side-nav a {
+    flex: 1 1 0;
+    width: 25%;
+    min-width: 0;
+    min-height: 52px;
+    margin: 0;
+    padding: 5px 2px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    color: #777;
+    text-decoration: none;
+    text-align: center;
+    white-space: nowrap;
+    border-radius: 10px;
+    font-size: 10px;
+    box-sizing: border-box;
+}
+
+.side-nav a i {
+    font-size: 20px;
+}
+
+.side-nav a.active {
+    background: transparent;
+    color: #111;
+}
+
+
+/* =========================================================
+   適応UI：基本設定
+   ========================================================= */
+
+.adaptive-ui .search,
+.adaptive-ui .category,
+.adaptive-ui .category img,
+.adaptive-ui .product,
+.adaptive-ui .product-body,
+.adaptive-ui .product-heart,
+.adaptive-ui .side-nav,
+.adaptive-ui .side-nav a,
+.adaptive-ui .side-nav a i {
+    transition: all .25s ease;
+}
+
+
+/* =========================================================
+   適応UI：反応速度が中程度
+   ========================================================= */
+
+.adaptive-medium .search {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.adaptive-medium .search input {
+    font-size: 16px;
+}
+
+.adaptive-medium .category-list {
+    gap: 16px;
+    padding-bottom: 12px;
+}
+
+.adaptive-medium .category {
+    flex-basis: 96px;
+    width: 96px;
+}
+
+.adaptive-medium .category img {
+    width: 76px;
+    height: 76px;
+}
+
+.adaptive-medium .category p {
+    font-size: 14px;
+}
+
+.adaptive-medium .grid {
+    gap: 18px;
+}
+
+.adaptive-medium .product {
+    flex-basis: 195px;
+    width: 195px;
+}
+
+.adaptive-medium .product-body {
+    padding: 14px;
+}
+
+.adaptive-medium .product-name {
+    font-size: 15px;
+    height: 45px;
+}
+
+.adaptive-medium .product-price {
+    font-size: 20px;
+}
+
+.adaptive-medium .product-heart {
+    width: 40px;
+    height: 40px;
+}
+
+
+/* =========================================================
+   適応UI：反応速度が遅い
+   商品は横スライドのまま大きくする
+   ========================================================= */
+
+.adaptive-large .search {
+    padding: 18px;
+    margin-top: 22px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+}
+
+.adaptive-large .search i {
+    font-size: 18px;
+}
+
+.adaptive-large .search input {
+    font-size: 17px;
+}
+
+.adaptive-large .section {
+    margin-top: 28px;
+}
+
+.adaptive-large .section-title {
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.adaptive-large .category-list {
+    gap: 20px;
+    padding-bottom: 14px;
+}
+
+.adaptive-large .category {
+    flex-basis: 105px;
+    width: 105px;
+}
+
+.adaptive-large .category img {
+    width: 84px;
+    height: 84px;
+}
+
+.adaptive-large .category p {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+.adaptive-large .grid {
+    gap: 20px;
+}
+
+.adaptive-large .product {
+    flex-basis: 220px;
+    width: 220px;
+    border-radius: 18px;
+}
+
+.adaptive-large .product-image {
+    aspect-ratio: 1 / 1;
+}
+
+.adaptive-large .product-body {
+    padding: 16px;
+}
+
+.adaptive-large .product-brand {
+    font-size: 13px;
+}
+
+.adaptive-large .product-name {
+    font-size: 17px;
+    line-height: 1.55;
+    height: 53px;
+}
+
+.adaptive-large .product-price {
+    font-size: 22px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.adaptive-large .product-heart {
+    width: 44px;
+    height: 44px;
+    right: 12px;
+    top: 12px;
+}
+
+.adaptive-large .product-heart i {
+    font-size: 18px;
+}
+
+
+/* =========================================================
+   適応UI：ミスタップ率が中程度
+   ========================================================= */
+
+.adaptive-medium-miss .section {
+    margin-top: 24px;
+}
+
+.adaptive-medium-miss .category-list {
+    gap: 18px;
+}
+
+.adaptive-medium-miss .category {
+    padding: 2px;
+}
+
+.adaptive-medium-miss .product-heart {
+    width: 42px;
+    height: 42px;
+}
+
+.adaptive-medium-miss .product {
+    padding-bottom: 2px;
+}
+
+
+/* =========================================================
+   適応UI：ミスタップ率が高い
+   ========================================================= */
+
+.adaptive-high-miss .section {
+    margin-top: 28px;
+}
+
+.adaptive-high-miss .search {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-radius: 16px;
+}
+
+.adaptive-high-miss .category-list {
+    gap: 20px;
+    padding-top: 4px;
+    padding-bottom: 14px;
+}
+
+.adaptive-high-miss .category {
+    flex-basis: 105px;
+    width: 105px;
+}
+
+.adaptive-high-miss .category img {
+    width: 82px;
+    height: 82px;
+}
+
+.adaptive-high-miss .category p {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.adaptive-high-miss .grid {
+    gap: 20px;
+    padding-bottom: 14px;
+}
+
+.adaptive-high-miss .product-heart {
+    width: 46px;
+    height: 46px;
+    right: 12px;
+    top: 12px;
+}
+
+.adaptive-high-miss .product-heart i {
+    font-size: 19px;
+}
+
+
+/* =========================================================
+   反応が遅い + ミスタップ率が高い
+   ========================================================= */
+
+.adaptive-large.adaptive-high-miss .product {
+    flex-basis: 230px;
+    width: 230px;
+}
+
+.adaptive-large.adaptive-high-miss .category {
+    flex-basis: 110px;
+    width: 110px;
+}
+
+.adaptive-large.adaptive-high-miss .category img {
+    width: 88px;
+    height: 88px;
+}
+
+.adaptive-large.adaptive-high-miss .product-heart {
+    width: 48px;
+    height: 48px;
+}
+
+
+/* =========================================================
+   反応が中程度 + ミスタップ率が高い
+   ========================================================= */
+
+.adaptive-medium.adaptive-high-miss .product {
+    flex-basis: 205px;
+    width: 205px;
+}
+
+.adaptive-medium.adaptive-high-miss .product-heart {
+    width: 44px;
+    height: 44px;
+}
+
+
+/* =========================================================
+   利き手に応じたお気に入りボタン位置
+   ========================================================= */
+
+.adaptive-left .product-heart {
+    left: 10px;
+    right: auto;
+}
+
+.adaptive-right .product-heart {
+    right: 10px;
+    left: auto;
+}
+
+.adaptive-left.adaptive-high-miss .product-heart {
+    left: 12px;
+}
+
+.adaptive-right.adaptive-high-miss .product-heart {
+    right: 12px;
+}
+
+.adaptive-left.adaptive-large .product-heart {
+    left: 14px;
+    right: auto;
+}
+
+.adaptive-right.adaptive-large .product-heart {
+    right: 14px;
+    left: auto;
+}
+
+/* =========================================================
+   適応UI：左側サイドメニュー
+   ========================================================= */
+
+.adaptive-ui.adaptive-menu-left .side-nav {
+    top: 50%;
+    bottom: auto;
+    left: max(12px, calc((100vw - 430px) / 2 + 12px));
+    right: auto;
+    transform: translateY(-50%);
+
+    width: 64px;
+    min-height: 0;
+    padding: 10px 6px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================================
+   適応UI：右側サイドメニュー
+   ========================================================= */
+
+.adaptive-ui.adaptive-menu-right .side-nav {
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: max(12px, calc((100vw - 430px) / 2 + 12px));
+    transform: translateY(-50%);
+
+    width: 64px;
+    min-height: 0;
+    padding: 10px 6px;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+
+    border: none;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, .12);
+}
+
+
+/* =========================================================
+   左右サイドメニュー内のリンク
+   ========================================================= */
+
+.adaptive-ui.adaptive-menu-left .side-nav a,
+.adaptive-ui.adaptive-menu-right .side-nav a {
+    flex: none;
+    width: 100%;
+    height: 58px;
+    min-height: 58px;
+    padding: 4px 0;
+
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+
+    border-radius: 14px;
+    font-size: 10px;
+    white-space: normal;
+}
+
+.adaptive-ui.adaptive-menu-left .side-nav a i,
+.adaptive-ui.adaptive-menu-right .side-nav a i {
+    font-size: 19px;
+}
+
+.adaptive-ui.adaptive-menu-left .side-nav a.active,
+.adaptive-ui.adaptive-menu-right .side-nav a.active {
+    background: #f0f0f0;
+    color: #111;
+}
+
+
+/* =========================================================
+   サイドメニューとコンテンツの重なりを防止
+   ========================================================= */
+
+.adaptive-ui.adaptive-menu-left .container {
+    padding-left: 88px;
+    padding-right: 16px;
+}
+
+.adaptive-ui.adaptive-menu-right .container {
+    padding-left: 16px;
+    padding-right: 88px;
+}
+
+
+
+/* ミスタップ率が高い場合のナビゲーション調整 */
+
+.adaptive-ui.adaptive-high-miss .side-nav a {
+    min-height: 58px;
+}
+
+.adaptive-ui.adaptive-high-miss.adaptive-menu-left .side-nav,
+.adaptive-ui.adaptive-high-miss.adaptive-menu-right .side-nav {
+    width: 74px;
+    padding: 12px 7px;
+}
+
+.adaptive-ui.adaptive-high-miss.adaptive-menu-left .side-nav a,
+.adaptive-ui.adaptive-high-miss.adaptive-menu-right .side-nav a {
+    width: 100%;
+    height: 64px;
+    min-height: 64px;
+}
+
+.adaptive-ui.adaptive-high-miss.adaptive-menu-left .side-nav a i,
+.adaptive-ui.adaptive-high-miss.adaptive-menu-right .side-nav a i {
+    font-size: 22px;
+}
+
+
+/* =========================================================
+   スマートフォン
+   ========================================================= */
+
+@media (max-width: 430px) {
+    .product-name {
+        font-size: 13px;
+    }
+
+    .product-price {
+        font-size: 17px;
+    }
+}
+
+
+/* =========================================================
+   小型スマートフォン
+   ========================================================= */
+
+@media (max-width: 360px) {
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .category-list {
+        gap: 10px;
+    }
+
+    .category {
+        flex-basis: 78px;
+        width: 78px;
+    }
+
+    .category img {
+        width: 64px;
+        height: 64px;
+    }
+
+    .grid {
+        gap: 12px;
+    }
+
+    .product {
+        flex-basis: 160px;
+        width: 160px;
+    }
+
+    .product-body {
+        padding: 9px;
+    }
+
+    .product-name {
+        font-size: 12px;
+        height: 38px;
+    }
+
+    .product-price {
+        font-size: 16px;
+    }
+
+    .adaptive-medium .product {
+        flex-basis: 175px;
+        width: 175px;
+    }
+
+    .adaptive-large .product {
+        flex-basis: 195px;
+        width: 195px;
+    }
+
+    .adaptive-large.adaptive-high-miss .product {
+        flex-basis: 205px;
+        width: 205px;
+    }
+
+    .side-nav a {
+        font-size: 10px;
+    }
+}
+
+
+/* =========================================================
+   タッチ端末
+   ========================================================= */
+
+@media (pointer: coarse) {
+    .product-heart {
+        width: 40px;
+        height: 40px;
+    }
+
+    .category {
+        padding: 2px;
+    }
+}
+
+
+/* =========================================================
+   最終的な横幅・はみ出し対策
+   ========================================================= */
+
+.container,
+.section,
+.search,
+.category-list,
+.grid,
+.product,
+.product-body {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+.grid {
+    max-width: 100%;
+}
+
+.product {
+    flex-shrink: 0;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* ===== サイドメニューによる商品表示領域の縮小を防ぐ ===== */
+
+
+
+/* メニューはコンテンツの上に重ねて配置 */
+.adaptive-ui.adaptive-menu-left .side-nav,
+.adaptive-ui.adaptive-menu-right .side-nav {
+    z-index: 1000;
+}
+
+/* スライド操作がメニューに邪魔されないようにする */
+.adaptive-ui.adaptive-menu-right .grid,
+.adaptive-ui.adaptive-menu-left .grid {
+    padding-bottom: 12px;
+}
+/* =========================================
+   適応UI：トップページ
+========================================= */
+
+/* 中程度：商品・カテゴリの操作領域を拡大 */
+.adaptive-ui.adaptive-medium .category {
+    min-height: 48px;
+    padding: 10px 14px;
+}
+
+.adaptive-ui.adaptive-medium .product-heart {
+    min-width: 44px;
+    min-height: 44px;
+}
+
+/* 大きめ：商品カードとカテゴリを拡大 */
+.adaptive-ui.adaptive-large .category {
+    min-height: 52px;
+    padding: 12px 16px;
+    font-size: 1.05em;
+}
+
+.adaptive-ui.adaptive-large .product {
+    min-width: 220px;
+}
+
+.adaptive-ui.adaptive-large .product-heart {
+    min-width: 50px;
+    min-height: 50px;
+}
+
+/* ミスタップ率が高い場合：商品カード間の余白を確保 */
+.adaptive-ui.adaptive-medium-miss .grid {
+    gap: 14px;
+}
+
+.adaptive-ui.adaptive-high-miss .grid {
+    gap: 18px;
+}
+
+.adaptive-ui.adaptive-high-miss .category-list {
+    gap: 12px;
+}
+
+/* 文字の読みやすさを調整 */
+.adaptive-ui.adaptive-medium .product-body {
+    line-height: 1.5;
+}
+
+.adaptive-ui.adaptive-large .product-body {
+    font-size: 1.05em;
+    line-height: 1.6;
+}

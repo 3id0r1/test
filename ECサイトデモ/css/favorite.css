@@ -1,0 +1,159 @@
+
+.favorite-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 8px;
+}
+
+/* 商品カード内のハートを右側に配置 
+.favorite-item {
+    position: relative;
+}
+
+.favorite-item .delete-btn {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+/* お気に入りが空のときの表示位置 
+.favorite-list .empty-cart {
+    grid-column: 1 / -1;
+    width: 100%;
+    text-align: center;
+    margin: 0 auto;
+}*/
+.favorite-image {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 3px;
+}
+
+.favorite-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+    cursor: pointer;
+}
+
+.favorite-info .product-brand {
+    font-size: 10px;
+    color: #888;
+}
+
+.favorite-info .product-name {
+    font-size: 12px;
+    color: #333;
+}
+
+.favorite-info .product-price {
+    font-size: 13px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* お気に入り中のハート */
+.delete-btn {
+    color: #e85b70;
+}
+
+/* 解除した後のハート */
+.delete-btn.removed {
+    color: #bbb;
+    opacity: 1;
+    cursor: pointer;
+}
+.favorite-info .product-name {
+    font-size: 12px;
+    color: #333;
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1;
+}
+
+.favorite-info .product-price {
+    font-size: 13px;
+    font-weight: bold;
+    color: #222;
+    margin: -5px 0 0 !important;
+    padding: 0 !important;
+    line-height: 1;
+}
+
+/* 空のお気に入り */
+
+.empty-cart {
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    color: #999;
+
+    padding: 80px 20px;
+
+}
+
+.empty-cart i {
+
+    font-size: 60px;
+
+    margin-bottom: 20px;
+
+    color: #ccc;
+
+}
+
+.empty-cart h2 {
+
+    font-size: 22px;
+
+    margin-bottom: 10px;
+
+    color: #666;
+
+}
+
+.empty-cart p {
+
+    font-size: 15px;
+
+    color: #999;
+
+    line-height: 1.6;
+
+}
+
+/* 通常UI：ハートを商品情報の右下に配置 */
+.favorite-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+}
+
+.favorite-info {
+    width: 100%;
+}
+
+.delete-btn {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+}
+
+/* 適応UI：ハートボタンを拡大 */
+.adaptive-ui .favorite-item .delete-btn {
+    min-width: 52px;
+    min-height: 52px;
+    font-size: 26px;
+}

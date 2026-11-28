@@ -1,0 +1,1261 @@
+
+/* =========================
+   Product Page
+========================= */
+
+body {
+    background: #f7f7f7;
+    padding-bottom: 110px;
+}
+
+/* =========================
+   Header
+========================= */
+
+.header {
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.back-btn,
+.icon-btn {
+    width: 42px;
+    height: 42px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* =========================
+   Gallery / Slider
+========================= */
+
+.gallery {
+    background: #fff;
+}
+
+.slider {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    position: relative;
+    background: #f2f2f2;
+    touch-action: pan-y;
+}
+
+.slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.35s ease;
+    will-change: transform;
+}
+
+.slider-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* =========================
+   Dots
+========================= */
+
+.dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+}
+
+.dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d0d0d0;
+    transition: 0.25s;
+    cursor: pointer;
+}
+
+.dots span.active {
+    background: #111;
+}
+
+/* =========================
+   Product Info
+========================= */
+
+.product-info {
+    background: #fff;
+    padding: 20px;
+    margin-bottom: 12px;
+}
+
+.brand {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.product-title {
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f6b800;
+    margin-bottom: 18px;
+}
+
+.rating span {
+    color: #111;
+    font-weight: 600;
+}
+
+.rating small {
+    color: #777;
+}
+
+.price {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.price small {
+    font-size: 15px;
+    color: #777;
+    margin-left: 6px;
+}
+
+/* =========================
+   Card
+========================= */
+
+.card {
+    background: #fff;
+    border-radius: 16px;
+    margin: 12px 16px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+/* =========================
+   Shipping
+========================= */
+
+.shipping .row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.shipping i {
+    font-size: 24px;
+    color: #2962ff;
+}
+
+.shipping h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.shipping p {
+    color: #666;
+    font-size: 14px;
+}
+
+/* =========================
+   Options
+========================= */
+
+.option-section {
+    margin: 18px 16px;
+}
+
+.section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.section-head h2 {
+    font-size: 18px;
+}
+
+.section-head span {
+    color: #888;
+    font-size: 13px;
+}
+
+/* =========================
+   Color
+========================= */
+
+.color-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.color-list::-webkit-scrollbar {
+    display: none;
+}
+
+.color-item {
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    width: 90px;
+    padding: 0;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.color-item.active {
+    border-color: #111;
+}
+
+.color-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.color-item span {
+    display: block;
+    text-align: center;
+    padding: 10px 4px;
+    font-size: 13px;
+}
+
+/* =========================
+   Size
+========================= */
+
+/* サイズ選択エリア */
+.size-section {
+  width: 100%;
+}
+
+.size-list {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 12px;
+}
+
+/* サイズプルダウン */
+.size-select {
+  width: 100%;
+  max-width: 220px;
+  min-height: 48px;
+  padding: 0 42px 0 16px;
+
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  background-color: #fff;
+
+  color: #222;
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+/* 左側に配置 */
+body.adaptive-menu-left .size-list {
+  justify-content: flex-start;
+}
+
+/* 右側に配置 */
+body.adaptive-menu-right .size-list {
+  justify-content: flex-end;
+}
+
+/* 操作しやすいサイズに拡大 */
+body.adaptive-medium .size-select,
+body.adaptive-medium-miss .size-select {
+  min-height: 54px;
+  font-size: 17px;
+}
+
+body.adaptive-large .size-select,
+body.adaptive-high-miss .size-select {
+  min-height: 60px;
+  font-size: 18px;
+  max-width: 260px;
+}
+
+/* =========================
+   Description / Review
+========================= */
+
+.description h2,
+.review h2 {
+    margin-bottom: 14px;
+    font-size: 18px;
+}
+
+.description p {
+    color: #555;
+    line-height: 1.8;
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.review-header a {
+    color: #2962ff;
+    font-size: 14px;
+}
+
+.review-item strong {
+    display: block;
+    color: #f6b800;
+    margin-bottom: 10px;
+}
+
+.review-item p {
+    color: #555;
+    line-height: 1.7;
+}
+
+/* =========================
+   Recommend
+========================= */
+
+.recommend {
+    margin: 20px 16px 110px;
+}
+
+.recommend-list {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.recommend-list::-webkit-scrollbar {
+    display: none;
+}
+
+.recommend-item {
+    width: 150px;
+    flex: 0 0 auto;
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    color: inherit;
+    text-decoration: none;
+}
+
+.recommend-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.recommend-item p {
+    padding: 10px 12px 4px;
+    font-size: 14px;
+}
+
+.recommend-item strong {
+    display: block;
+    padding: 0 12px 14px;
+    font-size: 18px;
+}
+
+/* =========================
+   Purchase Bar
+========================= */
+
+.purchase-bar {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+    background: #fff;
+    border-top: 1px solid #e5e5e5;
+    padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    z-index: 999;
+}
+
+.wish-button {
+    flex: 0 0 58px;
+    height: 54px;
+    border: 1px solid #ddd;
+    border-radius: 14px;
+    background: #fff;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.cart-button {
+    flex: 1;
+    min-width: 0;
+    height: 54px;
+    background: #111;
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cart-button:hover {
+    background: #000;
+}
+
+/* =========================
+   Cart Badge
+========================= */
+
+.cart-btn {
+    position: relative;
+}
+
+.cart-count {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    width: 18px;
+    height: 18px;
+    background: #ff3b30;
+    color: #fff;
+    border-radius: 50%;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    z-index: 10;
+}
+
+/* =========================
+   Cart Dialog
+========================= */
+
+.cart-dialog {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.cart-dialog.show {
+    display: flex;
+}
+
+.cart-dialog-box {
+    width: 100%;
+    max-width: 330px;
+    box-sizing: border-box;
+    background: #fff;
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+    animation: dialogOpen 0.2s ease;
+}
+
+.cart-dialog-icon {
+    width: 54px;
+    height: 54px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+}
+
+.cart-dialog-box h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.cart-dialog-box p {
+    margin: 0 0 20px;
+    color: #777;
+    font-size: 14px;
+}
+
+.cart-dialog-box button {
+    width: 100%;
+    height: 46px;
+    border: none;
+    border-radius: 12px;
+    background: #111;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cart-dialog-box button:active {
+    transform: scale(0.98);
+}
+
+@keyframes dialogOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 430px) {
+    .product-title {
+        font-size: 22px;
+    }
+
+    .price {
+        font-size: 30px;
+    }
+
+    .recommend-item {
+        width: 140px;
+    }
+}
+
+/* =================================
+   Adaptive UI：Normal
+================================= */
+
+.adaptive-normal .color-item {
+    min-height: 70px;
+}
+
+
+
+.adaptive-normal .cart-button {
+    min-height: 52px;
+}
+
+/* =================================
+   Adaptive UI：Medium
+================================= */
+
+.adaptive-medium .color-list {
+    gap: 12px;
+}
+
+.adaptive-medium .color-item {
+    width: 94px;
+    min-height: 90px;
+}
+
+.adaptive-medium .color-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.adaptive-medium .color-item span {
+    font-size: 15px;
+}
+
+.adaptive-medium .size-list {
+    gap: 12px;
+}
+
+
+.adaptive-medium .wish-button {
+    flex-basis: 62px;
+    height: 60px;
+}
+
+.adaptive-medium .cart-button {
+    min-height: 60px;
+    font-size: 18px;
+}
+
+/* =================================
+   Adaptive UI：Large
+================================= */
+
+.adaptive-large .product-title {
+    font-size: 26px;
+}
+
+.adaptive-large .color-list {
+    gap: 14px;
+}
+
+.adaptive-large .color-item {
+    width: 100px;
+    min-height: 100px;
+}
+
+.adaptive-large .color-item img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.adaptive-large .color-item span {
+    font-size: 16px;
+    padding: 12px 4px;
+}
+
+.adaptive-large .size-list {
+    gap: 14px;
+}
+
+
+.adaptive-large .wish-button {
+    flex-basis: 68px;
+    height: 68px;
+    font-size: 25px;
+}
+
+.adaptive-large .cart-button {
+    min-height: 68px;
+    font-size: 19px;
+}
+
+
+
+/* =================================
+   タップ時のフィードバック
+================================= */
+
+.color-item:active,
+.size-list button:active,
+.wish-button:active,
+.cart-button:active {
+    transform: scale(0.97);
+}
+
+/* 商品詳細ページ：ヘッダーのカート件数 */
+.header-actions .cart-btn {
+    position: relative;
+    flex-shrink: 0;
+    overflow: visible;
+}
+
+.header-actions .cart-count {
+    position: absolute;
+    top: -2px;
+    right: 0;
+
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    border-radius: 999px;
+
+    font-size: 10px;
+    line-height: 1;
+    z-index: 10;
+}
+
+/* ミスタップ率が中程度の場合 */
+.adaptive-medium-miss .color-item {
+    min-height: 100px;
+}
+
+
+
+.adaptive-medium-miss .cart-button {
+    min-height: 60px;
+}
+
+/* ミスタップ率が高い場合 */
+.adaptive-high-miss .color-item {
+    width: 104px;
+    min-height: 110px;
+}
+
+.adaptive-high-miss .color-item span {
+    font-size: 16px;
+    padding: 12px 4px;
+}
+
+.adaptive-high-miss .size-list {
+    gap: 14px;
+}
+
+
+
+.adaptive-high-miss .wish-button {
+    flex-basis: 68px;
+    height: 68px;
+}
+
+.adaptive-high-miss .cart-button {
+    min-height: 68px;
+    font-size: 19px;
+}
+
+/* 左右の配置は購入バー内のボタン順を変更 */
+.adaptive-left .purchase-bar {
+    flex-direction: row-reverse;
+}
+
+.adaptive-right .purchase-bar {
+    flex-direction: row;
+}
+
+/* 適応UI：商品画像を大きく表示 */
+body.adaptive-ui .gallery {
+    width: 100%;
+}
+
+body.adaptive-ui .slider {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #f7f7f7;
+}
+
+body.adaptive-ui .slider-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+}
+
+body.adaptive-ui .slider-track img,
+body.adaptive-ui .slider-track .slide {
+    display: block;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* 商品情報 */
+body.adaptive-ui .product-info {
+    padding: 24px 20px;
+}
+
+body.adaptive-ui .product-title {
+    font-size: 30px;
+    line-height: 1.5;
+}
+
+body.adaptive-ui .price {
+    font-size: 36px;
+}
+
+/* カラー：横方向にスライドして選択 */
+body.adaptive-ui .color-list {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    padding: 12px 4px 20px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+}
+
+body.adaptive-ui .color-item {
+    box-sizing: border-box;
+    flex: 0 0 120px;
+    width: 120px;
+    min-height: 140px;
+    padding: 6px;
+    border: 3px solid transparent;
+    border-radius: 16px;
+    scroll-snap-align: start;
+}
+
+body.adaptive-ui .color-item img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+body.adaptive-ui .color-item span {
+    padding: 12px 4px;
+    font-size: 18px;
+}
+
+/* 選択中のカラーを目立たせる */
+body.adaptive-ui .color-item.active {
+    border-color: #111;
+    box-shadow: 0 0 0 2px #ddd;
+}
+
+
+
+
+/* 購入バー：押しやすいボタン */
+body.adaptive-ui .purchase-bar {
+    gap: 12px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+}
+
+body.adaptive-ui .wish-button {
+    flex: 0 0 72px;
+    height: 72px;
+    font-size: 26px;
+}
+
+body.adaptive-ui .cart-button {
+    flex: 1;
+    min-width: 0;
+    height: 76px;
+    font-size: 22px;
+    border-radius: 16px;
+}
+
+/* 小さい画面 */
+@media (max-width: 430px) {
+    body.adaptive-ui .product-title {
+        font-size: 28px;
+    }
+
+    body.adaptive-ui .color-item {
+        flex-basis: 108px;
+        width: 108px;
+        min-height: 128px;
+    }
+
+   
+
+    body.adaptive-ui .cart-button {
+        height: 72px;
+        font-size: 20px;
+    }
+}
+
+/* =================================
+   適応UI：操作エリアの左右配置
+================================= */
+
+
+
+/* サイズ選択 */
+body.adaptive-menu-left .size-list {
+    justify-content: flex-start;
+}
+
+body.adaptive-menu-right .size-list {
+    justify-content: flex-end;
+}
+
+/* 購入バー内のボタン配置 */
+body.adaptive-menu-left .purchase-bar {
+    justify-content: flex-start;
+}
+
+body.adaptive-menu-right .purchase-bar {
+    justify-content: flex-end;
+}
+/* =================================
+   新しいサイズプルダウン用
+================================= */
+
+.size-section .size-list {
+  display: flex;
+  overflow: visible;
+  padding: 0;
+}
+
+/* プルダウン */
+.size-select {
+  box-sizing: border-box;
+  appearance: auto;
+  -webkit-appearance: menulist;
+}
+
+/* 通常時は中央 */
+body:not(.adaptive-menu-left):not(.adaptive-menu-right)
+.size-section .size-list {
+  justify-content: center;
+}
+
+/* 左側に配置 */
+body.adaptive-menu-left .size-section .size-list {
+  justify-content: flex-start;
+}
+
+/* 右側に配置 */
+body.adaptive-menu-right .size-section .size-list {
+  justify-content: flex-end;
+}
+/* =================================
+   サイズ・在庫状況
+================================= */
+
+.size-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+/* 左右それぞれ50%の領域 */
+.size-area,
+.stock-area {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+}
+
+/* サイズ選択 */
+.size-area {
+    justify-content: flex-start;
+}
+
+.size-select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 52px;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 在庫表示 */
+.stock-area {
+    justify-content: flex-start;
+}
+
+.stock-status {
+    font-size: 14px;
+    font-weight: 600;
+    color: #25834a;
+    white-space: nowrap;
+}
+
+/* 左側が速い場合：標準配置 */
+body.adaptive-menu-left .size-area {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+body.adaptive-menu-left .stock-area {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 右側が速い場合：左右入れ替え */
+body.adaptive-menu-right .stock-area {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+body.adaptive-menu-right .size-area {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 反応が遅い場合は操作しやすく */
+body.adaptive-medium .size-select,
+body.adaptive-medium-miss .size-select {
+    min-height: 56px;
+    font-size: 17px;
+}
+
+body.adaptive-large .size-select,
+body.adaptive-high-miss .size-select {
+    min-height: 60px;
+    font-size: 18px;
+}
+
+/* =================================
+   サイズ・在庫状況：左右2列
+================================= */
+
+.size-section {
+    width: auto;
+}
+
+.size-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+    width: 100%;
+    align-items: start;
+    margin-top: 12px;
+}
+
+.size-area,
+.stock-area {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+}
+
+/* 各欄の見出し */
+.size-area h2,
+.stock-area h2 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+}
+
+/* サイズプルダウン */
+.size-select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 52px;
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* 在庫表示 */
+.stock-status {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #25834a;
+    white-space: nowrap;
+}
+
+/* 通常・左手が速い場合：サイズ左、在庫右 */
+.size-area {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.stock-area {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+/* 右手が速い場合：在庫左、サイズ右 */
+body.adaptive-menu-right .stock-area {
+    grid-column: 1;
+}
+
+body.adaptive-menu-right .size-area {
+    grid-column: 2;
+}
+
+/* 操作に時間がかかる場合はサイズ欄を拡大 */
+body.adaptive-medium .size-select,
+body.adaptive-medium-miss .size-select {
+    min-height: 56px;
+    font-size: 17px;
+}
+
+body.adaptive-large .size-select,
+body.adaptive-high-miss .size-select {
+    min-height: 60px;
+    font-size: 18px;
+}
+
+body.adaptive-medium .stock-status,
+body.adaptive-medium-miss .stock-status {
+    min-height: 56px;
+}
+
+body.adaptive-large .stock-status,
+body.adaptive-high-miss .stock-status {
+    min-height: 60px;
+}
+
+
+/* =================================
+   購入バー：カートとお気に入りの左右配置
+================================= */
+
+/* =================================
+   商品詳細：購入バーの左右配置
+================================= */
+
+/* 通常UI：お気に入り左、カート右 */
+body:not(.adaptive-ui) .purchase-bar {
+    flex-direction: row;
+}
+
+/* 適応UI：左手が速い場合はカート左 */
+body.adaptive-ui.adaptive-menu-left .purchase-bar {
+    flex-direction: row-reverse;
+}
+
+/* 適応UI：右手が速い場合はカート右 */
+body.adaptive-ui.adaptive-menu-right .purchase-bar {
+    flex-direction: row;
+}
+
+/* 適応UI：左右差が小さい場合は標準配置 */
+body.adaptive-ui:not(.adaptive-menu-left):not(.adaptive-menu-right) .purchase-bar {
+    flex-direction: row;
+}
+/* =================================
+   モバイル画面の横はみ出し防止
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.size-section {
+    width: auto;
+    max-width: 100%;
+    margin-left: 16px;
+    margin-right: 16px;
+}
+
+.size-layout {
+    width: 100%;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+}
+
+.size-area,
+.stock-area {
+    min-width: 0;
+}
+
+.size-select {
+    width: 100%;
+    min-width: 0;
+}
+
+.purchase-bar {
+    width: 100%;
+    max-width: 430px;
+}
+
+.color-list {
+    max-width: 100%;
+}
+
+/* 通常UI */
+body:not(.adaptive-ui) .size-layout {
+    display: block;
+}
+
+body:not(.adaptive-ui) .size-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+body:not(.adaptive-ui) .size-button {
+    flex: 1;
+    height: 48px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+body:not(.adaptive-ui) .size-button.active {
+    border: 2px solid #111;
+    background: #f2f2f2;
+}
+
+body:not(.adaptive-ui) .size-select,
+body:not(.adaptive-ui) .stock-area {
+    display: none;
+}
+
+/* 適応UI */
+body.adaptive-ui .size-buttons {
+    display: none;
+}
+
+body.adaptive-ui .size-select {
+    display: block;
+}
+
+body.adaptive-ui .stock-area {
+    display: flex;
+}
+
+body.adaptive-ui .size-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px;
+}

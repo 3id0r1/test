@@ -1,0 +1,251 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #ffffff;
+  font-family: sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.phone{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  background:white;
+  position:relative;
+  overflow:hidden;
+}
+
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+}
+
+header h1 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.menu {
+  width: 24px;
+  cursor: pointer;
+}
+
+.menu span {
+  display: block;
+  height: 2px;
+  background: black;
+  margin: 5px 0;
+}
+
+.cart {
+  width: 32px;
+  height: 32px;
+  border: 1px solid black;
+}
+
+
+.side-menu{
+  position:absolute;
+
+  top:0;
+  left:-250px;
+
+  width:250px;
+  height:100%;
+
+  background:white;
+
+  box-shadow:2px 0 10px rgba(0,0,0,.15);
+
+  transition:.3s;
+
+  z-index:1000;
+}
+
+.side-menu.open {
+  left: 0;
+}
+
+.side-menu ul {
+  list-style: none;
+  padding-top: 80px;
+}
+
+.side-menu li {
+  padding: 18px 24px;
+  border-bottom: 1px solid #eee;
+}
+
+
+.search {
+  padding: 0 16px;
+}
+
+.search input {
+  width: 100%;
+  height: 40px;
+  border: none;
+  background: #e5e5e5;
+  border-radius: 6px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  padding: 18px 16px;
+  font-size: 14px;
+  overflow-x: auto;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  cursor: pointer;
+  white-space: nowrap;
+  color: black;
+}
+
+.tab.active {
+  color: #0066ff;
+  border-bottom: 2px solid #0066ff;
+  padding-bottom: 4px;
+}
+
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+  animation: fade .25s ease;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateX(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+section {
+  padding: 20px 16px;
+}
+
+section h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+
+
+.products {
+  display: flex;
+  gap: 10px;
+
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+
+  padding-bottom: 8px;
+}
+
+.products::-webkit-scrollbar {
+  display: none;
+}
+
+
+.product {
+  flex-shrink: 0;
+  width: 120px;
+}
+
+.img {
+  width: 120px;
+  height: 140px;
+  background: #d9d9d9;
+  border-radius: 4px;
+}
+
+.info {
+  margin-top: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.info p:first-child {
+  font-size: 14px;
+}
+
+.info p:last-child {
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.info span {
+  font-size: 20px;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 430px;
+  height: 60px;
+
+  background: white;
+
+  border-top: 1px solid #ddd;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.bottom-nav a {
+  font-size: 12px;
+  text-decoration: none;
+  color: black;
+}
+
+.overlay{
+  position:absolute;
+  inset:0;
+
+  background:rgba(0,0,0,.3);
+
+  opacity:0;
+  visibility:hidden;
+
+  transition:.3s;
+
+  z-index:999;
+}
+
+.overlay.show{
+  opacity:1;
+  visibility:visible;
+}

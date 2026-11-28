@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>カート</title>
+
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/cart.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <button class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <div class="header-title">
+            ショッピングカート
+        </div>
+
+        <button class="icon-btn">
+            <i class="fa-solid fa-ellipsis-vertical"></i>
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- 商品一覧 -->
+
+        <section class="cart-list">
+
+            <!-- JSで商品追加 -->
+
+        </section>
+
+        <!-- クーポン -->
+
+        <section class="card coupon-card">
+
+            <div class="row">
+
+                <div>
+
+                    <h3>クーポン</h3>
+
+                    <p>利用可能なクーポンがあります</p>
+
+                </div>
+
+                <button>
+
+                    選択
+
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- 配送 -->
+
+        <section class="card shipping-card">
+
+            <div class="row">
+
+                <div>
+
+                    <h3>配送方法</h3>
+
+                    <p>通常配送（1〜3日）</p>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+        </section>
+
+        <!-- 支払い -->
+
+        <section class="card payment-card">
+
+            <div class="row">
+
+                <div>
+
+                    <h3>お支払い方法</h3>
+
+                    <p>クレジットカード</p>
+
+                </div>
+
+                <i class="fa-solid fa-chevron-right"></i>
+
+            </div>
+
+        </section>
+
+        <!-- 注文金額 -->
+
+        <section class="card total-card">
+
+            <div class="price-row">
+
+                <span>商品合計</span>
+
+                <span id="subtotal">
+
+                    ¥0
+
+                </span>
+
+            </div>
+
+            <div class="price-row">
+
+                <span>送料</span>
+
+                <span id="shipping">
+
+                    ¥550
+
+                </span>
+
+            </div>
+
+            <div class="price-row total">
+
+                <span>合計</span>
+
+                <span id="total">
+
+                    ¥550
+
+                </span>
+
+            </div>
+
+        </section>
+
+        <section class="add-product">
+
+            <a href="index.html" class="add-product-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                商品を追加する
+
+            </a>
+
+        </section>
+
+        <!-- おすすめ -->
+
+        <section class="recommend">
+
+            <h2>
+
+                おすすめ商品
+
+            </h2>
+
+            <div class="recommend-list">
+
+                <a href="#" class="recommend-item">
+
+                    <img src="img/i5.png">
+
+                    <p>カーゴパンツ</p>
+
+                    <strong>¥4,290</strong>
+
+                </a>
+
+                <a href="#" class="recommend-item">
+
+                    <img src="img/i4.png">
+
+                    <p>ワイドパンツ</p>
+
+                    <strong>¥5,280</strong>
+
+                </a>
+
+                <a href="#" class="recommend-item">
+
+                    <img src="img/i6.png">
+
+                    <p>フーディー</p>
+
+                    <strong>¥5,980</strong>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- 削除確認ダイアログ -->
+    <div class="delete-dialog" id="deleteDialog">
+        <div class="delete-dialog-box">
+
+            <div class="delete-dialog-icon">
+                <i class="fa-solid fa-trash"></i>
+            </div>
+
+            <h3>商品を削除しました</h3>
+
+            <p>カートから商品を削除しました。</p>
+
+            <button id="deleteDialogOk">
+                OK
+            </button>
+
+        </div>
+    </div>
+
+    <!-- 購入バー -->
+
+    <footer class="checkout-bar">
+
+        <div class="checkout-price">
+
+            <p>合計</p>
+
+            <strong id="bottomTotal">
+
+                ¥550
+
+            </strong>
+
+        </div>
+
+        <button class="checkout-btn">
+
+            購入手続きへ
+
+        </button>
+
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/adaptive-ui.js"></script>
+
+</body>
+
+</html>

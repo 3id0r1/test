@@ -1,0 +1,738 @@
+/* ===============================
+   Checkout
+================================ */
+
+body {
+    background: #f7f7f7;
+    padding-bottom: 100px;
+}
+
+
+/* ===============================
+   Header
+================================ */
+
+.header {
+    background: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    height: 60px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    border-bottom: 1px solid #eee;
+}
+
+.header-title {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* ===============================
+   Card
+================================ */
+
+.checkout-card {
+    background: #fff;
+
+    margin: 12px 16px;
+
+    padding: 18px;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0 2px 10px rgba(0,0,0,.04);
+}
+
+
+/* ===============================
+   Heading
+================================ */
+
+.checkout-heading {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.checkout-heading h2 {
+    margin: 0;
+
+    font-size: 17px;
+}
+
+.checkout-heading span {
+    color: #777;
+
+    font-size: 13px;
+}
+
+.edit-btn {
+    border: none;
+
+    background: none;
+
+    color: #2962ff;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+/* ===============================
+   Address
+================================ */
+
+.address strong {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 15px;
+}
+
+.address p {
+    margin: 4px 0;
+
+    color: #555;
+
+    font-size: 14px;
+}
+
+
+/* ===============================
+   Select
+================================ */
+
+.select-option {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    border: 1px solid #e5e5e5;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.select-option input {
+    width: 18px;
+    height: 18px;
+}
+
+.select-option > div {
+    flex: 1;
+}
+
+.select-option strong {
+    display: block;
+
+    font-size: 14px;
+
+    margin-bottom: 4px;
+}
+
+.select-option p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+.select-option > span {
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+.select-option > i {
+    color: #999;
+}
+
+
+/* ===============================
+   Items
+================================ */
+
+.checkout-item {
+    display: flex;
+
+    gap: 12px;
+
+    padding: 12px 0;
+
+    border-bottom: 1px solid #eee;
+}
+
+.checkout-item:last-child {
+    border-bottom: none;
+}
+
+.checkout-item img {
+    width: 76px;
+    height: 76px;
+
+    object-fit: cover;
+
+    border-radius: 10px;
+
+    background: #f2f2f2;
+}
+
+.checkout-item-info {
+    flex: 1;
+}
+
+.checkout-item-name {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    margin-bottom: 5px;
+}
+
+.checkout-item-option {
+    color: #777;
+
+    font-size: 12px;
+
+    margin-bottom: 8px;
+}
+
+.checkout-item-bottom {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+}
+
+.checkout-item-qty {
+    color: #777;
+
+    font-size: 12px;
+}
+
+.checkout-item-price {
+    font-weight: 700;
+
+    font-size: 14px;
+}
+
+
+/* ===============================
+   Total
+================================ */
+
+.price-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 14px;
+
+    font-size: 14px;
+}
+
+.price-row:last-child {
+    margin-bottom: 0;
+}
+
+.price-row.total {
+    border-top: 1px solid #eee;
+
+    padding-top: 16px;
+
+    margin-top: 16px;
+
+    font-size: 17px;
+}
+
+.price-row.total strong {
+    font-size: 22px;
+}
+
+
+/* ===============================
+   Bottom
+================================ */
+
+.bottom-space {
+    height: 30px;
+}
+
+.checkout-bar {
+    position: fixed;
+
+    left: 50%;
+
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+
+    max-width: 430px;
+
+    background: #fff;
+
+    border-top: 1px solid #e5e5e5;
+
+    padding: 12px 16px
+        calc(12px + env(safe-area-inset-bottom));
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    z-index: 1000;
+}
+
+.checkout-bar p {
+    margin: 0 0 3px;
+
+    color: #777;
+
+    font-size: 12px;
+}
+
+.checkout-bar strong {
+    font-size: 21px;
+}
+
+.checkout-bar > div {
+    min-width: 90px;
+}
+
+.order-btn {
+    flex: 1;
+
+    height: 52px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #111;
+
+    color: #fff;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.order-btn:active {
+    transform: scale(.98);
+}
+/* ===============================
+   Order Complete Dialog
+================================ */
+
+.complete-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    background: rgba(0,0,0,.45);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    transition: opacity .25s ease;
+}
+
+.complete-dialog.show {
+    opacity: 1;
+}
+
+.complete-box {
+    width: calc(100% - 40px);
+
+    max-width: 360px;
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    padding: 30px 22px;
+
+    text-align: center;
+}
+
+.complete-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 16px;
+
+    border-radius: 50%;
+
+    background: #111;
+
+    color: #fff;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 24px;
+}
+
+.complete-box h2 {
+    margin: 0 0 8px;
+
+    font-size: 18px;
+}
+
+.complete-box p {
+    margin: 0 0 22px;
+
+    color: #777;
+
+    font-size: 14px;
+}
+
+.complete-btn {
+    width: 100%;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    background: #111;
+
+    color: #fff;
+
+    font-size: 15px;
+
+    font-weight: 700;
+}
+
+/* ===============================
+   Order Confirm Dialog
+================================ */
+
+.order-dialog {
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 5000;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity .2s ease,
+        visibility .2s ease;
+}
+
+.order-dialog.show {
+    opacity: 1;
+
+    visibility: visible;
+}
+
+
+/* 背景 */
+
+.order-dialog-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(0, 0, 0, .45);
+}
+
+
+/* ダイアログ */
+
+.order-dialog-box {
+    position: relative;
+
+    width: calc(100% - 40px);
+
+    max-width: 360px;
+
+    background: #fff;
+
+    border-radius: 20px;
+
+    padding: 28px 22px 22px;
+
+    text-align: center;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .18);
+
+    transform: scale(.92);
+
+    transition:
+        transform .2s ease;
+}
+
+.order-dialog.show
+.order-dialog-box {
+
+    transform: scale(1);
+
+}
+
+
+/* アイコン */
+
+.order-dialog-icon {
+
+    width: 56px;
+
+    height: 56px;
+
+    margin: 0 auto 16px;
+
+    border-radius: 50%;
+
+    background: #f2f2f2;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 22px;
+
+    color: #111;
+
+}
+
+
+/* タイトル */
+
+.order-dialog-box h3 {
+
+    margin: 0 0 8px;
+
+    font-size: 18px;
+
+}
+
+
+/* 説明 */
+
+.order-dialog-box > p {
+
+    margin: 0 0 18px;
+
+    color: #777;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+}
+
+
+/* 合計 */
+
+.order-dialog-total {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: #f7f7f7;
+
+    border-radius: 12px;
+
+    padding: 14px;
+
+    margin-bottom: 18px;
+
+    text-align: left;
+
+}
+
+.order-dialog-total span {
+
+    color: #666;
+
+    font-size: 13px;
+
+}
+
+.order-dialog-total strong {
+
+    font-size: 20px;
+
+}
+
+
+/* ボタン */
+
+.order-dialog-buttons {
+
+    display: flex;
+
+    gap: 10px;
+
+}
+
+
+.order-dialog-buttons button {
+
+    flex: 1;
+
+    height: 48px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+}
+
+
+/* キャンセル */
+
+.order-dialog-cancel {
+
+    background: #f2f2f2;
+
+    color: #333;
+
+}
+
+
+/* 購入 */
+
+.order-dialog-buy {
+
+    background: #111;
+
+    color: #fff;
+
+}
+
+
+/* 押したとき */
+
+.order-dialog-buttons button:active {
+
+    transform: scale(.97);
+
+}
+
+/* ===============================
+   適応UI：注文確認ダイアログ
+=============================== */
+
+/* 反応時間が遅い場合・ミスタップ率が高い場合 */
+body.adaptive-medium .order-dialog-buttons,
+body.adaptive-large .order-dialog-buttons,
+body.adaptive-medium-miss .order-dialog-buttons,
+body.adaptive-high-miss .order-dialog-buttons {
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ボタンの共通サイズ */
+body.adaptive-medium .order-dialog-buttons button,
+body.adaptive-large .order-dialog-buttons button,
+body.adaptive-medium-miss .order-dialog-buttons button,
+body.adaptive-high-miss .order-dialog-buttons button {
+
+    width: 100%;
+    min-height: 52px;
+    height: auto;
+    flex: none;
+    font-size: 16px;
+}
+
+/* 購入ボタンを上、キャンセルを下にする */
+body.adaptive-medium .order-dialog-buy,
+body.adaptive-large .order-dialog-buy,
+body.adaptive-medium-miss .order-dialog-buy,
+body.adaptive-high-miss .order-dialog-buy {
+
+    order: 1;
+}
+
+body.adaptive-medium .order-dialog-cancel,
+body.adaptive-large .order-dialog-cancel,
+body.adaptive-medium-miss .order-dialog-cancel,
+body.adaptive-high-miss .order-dialog-cancel {
+
+    order: 2;
+}
+
+/* ミスタップ率が特に高い場合 */
+body.adaptive-high-miss .order-dialog-buttons {
+
+    gap: 16px;
+}
+
+body.adaptive-high-miss .order-dialog-buttons button {
+
+    min-height: 58px;
+    font-size: 17px;
+}
+
+/* 大きな適応UIではダイアログも少し広くする */
+body.adaptive-large .order-dialog-box {
+
+    max-width: 380px;
+    padding: 30px 24px 24px;
+}
