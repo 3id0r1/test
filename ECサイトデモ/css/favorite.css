@@ -172,3 +172,23 @@
     align-items: center;
     margin: 0 auto;
 }
+/* スマホ表示のお気に入り空状態を中央に補正 */
+@media screen and (max-width: 768px) {
+    .favorite-list:has(.empty-cart) {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .favorite-list .empty-cart {
+        width: 100%;
+        margin: 0 auto;
+        padding: 80px 16px;
+        box-sizing: border-box;
+        text-align: center;
+        align-items: center;
+    }
+}
