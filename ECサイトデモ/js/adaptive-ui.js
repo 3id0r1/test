@@ -149,6 +149,49 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   // ========================================
+  // 9. 現在の適応UIモードを画面に表示（実験確認用）
+  // ========================================
+  const modeLabel = document.createElement("div");
+
+  const uiSize = body.classList.contains("adaptive-large")
+    ? "大サイズ"
+    : body.classList.contains("adaptive-medium")
+      ? "中サイズ"
+      : "通常サイズ";
+
+  const missMode = body.classList.contains("adaptive-high-miss")
+    ? "高ミス対策"
+    : body.classList.contains("adaptive-medium-miss")
+      ? "中ミス対策"
+      : "通常";
+
+  const position =
+    menuPosition === "bottom"
+      ? "下配置"
+      : menuPosition === "left"
+        ? "左配置"
+        : "右配置";
+
+  modeLabel.textContent =
+    `適応UI：ON｜${uiSize}｜${missMode}｜${position}`;
+
+  modeLabel.style.cssText = `
+    position: fixed;
+    top: 8px;
+    right: 8px;
+    z-index: 99999;
+    background: #222;
+    color: white;
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    opacity: 0.9;
+    pointer-events: none;
+  `;
+
+  document.body.appendChild(modeLabel);
+
+  // ========================================
   // 9. 判定結果をコンソールに出力
   // ========================================
   console.log("適応UIを適用しました", {
