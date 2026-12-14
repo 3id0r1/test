@@ -1298,3 +1298,54 @@ body.adaptive-ui .size-layout {
 .wish-button.active i {
     color: #ff69a4;
 }
+
+/* =================================
+   適応UI：ヘッダーの戻るボタン拡大
+================================= */
+
+/* 反応時間：中程度 */
+body.adaptive-ui.adaptive-medium .back-btn {
+    width: 50px;
+    height: 50px;
+}
+
+body.adaptive-ui.adaptive-medium .back-btn i {
+    font-size: 26px;
+}
+
+/* 反応時間：遅い */
+body.adaptive-ui.adaptive-large .back-btn {
+    width: 56px;
+    height: 56px;
+}
+
+body.adaptive-ui.adaptive-large .back-btn i {
+    font-size: 30px;
+}
+
+/* ミスタップ率：中程度 */
+body.adaptive-ui.adaptive-medium-miss .back-btn {
+    width: 50px;
+    height: 50px;
+}
+
+/* ミスタップ率：高い */
+body.adaptive-ui.adaptive-high-miss .back-btn {
+    width: 56px;
+    height: 56px;
+}
+/* =================================
+   適応UI：戻る矢印の位置調整
+================================= */
+
+/* 左側配置：矢印を少し左へ */
+body.adaptive-ui.adaptive-menu-left .back-btn {
+    justify-content: flex-start;
+    padding-left: 5px;
+}
+
+/* 右側配置：矢印を少し右へ */
+body.adaptive-ui.adaptive-menu-right .back-btn {
+    justify-content: flex-end;
+    padding-right: 5px;
+}

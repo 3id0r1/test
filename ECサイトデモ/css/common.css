@@ -1004,3 +1004,41 @@ body.adaptive-ui.adaptive-menu-right:not(:has(.bottom-nav)) .container {
     outline: 3px solid #2563eb;
     outline-offset: 3px;
 }
+
+/* =========================================================
+   適応UI：戻るボタンの拡大
+   ========================================================= */
+
+/* 反応時間：中程度 */
+.adaptive-ui.adaptive-medium .header > i:first-child {
+    font-size: 26px;
+    min-width: 44px;
+    min-height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 反応時間：遅い */
+.adaptive-ui.adaptive-large .header > i:first-child {
+    font-size: 30px;
+    min-width: 50px;
+    min-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ミスタップ率：中程度 */
+.adaptive-ui.adaptive-medium-miss .header > i:first-child {
+    min-width: 48px;
+    min-height: 48px;
+}
+
+/* ミスタップ率：高い */
+.adaptive-ui.adaptive-high-miss .header > i:first-child {
+    min-width: 52px;
+    min-height: 52px;
+}

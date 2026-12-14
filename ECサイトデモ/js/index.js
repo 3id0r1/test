@@ -73,7 +73,7 @@ const rankingProducts = [
         colors: [
             { name: "ブラック", image: "img/i4.png" },
             { name: "ベージュ", image: "img/i4-2.jpg" },
-             { name: "ネイビー", image: "img/i4-3.jpg" }
+         //{ name: "ネイビー", image: "img/i4-3.jpg" }
         ]
     },
 
